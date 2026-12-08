@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comunidad Emprendedora — Ecosistema y Suite</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222733;
+      --text: #f4f6fb;
+      --muted: #9aa3b2;
+      --accent: #1db954;
+      --accent-2: #3b82f6;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.45;
+    }
+
+    /* Encabezado */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .header-meta {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+    }
+
+    .pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    select, input, textarea {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.92rem;
+      width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #08130c;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-blue {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    /* Contenedor principal */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Buscador y filtros */
+    .search-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-size: 0.84rem;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #08130c;
+      font-weight: 700;
+      border-color: transparent;
+    }
+
+    /* Cuadrículas y tarjetas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card.featured {
+      border-color: rgba(29, 185, 84, 0.55);
+    }
+
+    .card.locked {
+      opacity: 0.72;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .badge.green {
+      background: rgba(29, 185, 84, 0.16);
+      color: #5be38a;
+    }
+
+    .badge.warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+    }
+
+    .price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    /* Panel de herramienta activa */
+    .tool-panel {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Barra inferior de navegación */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(20, 24, 31, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 6px 4px;
+      font-size: 0.78rem;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      z-index: 40;
+      background: var(--accent);
+      color: #07120b;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>RedEmprende</span>
+    </div>
+    <div class="header-meta">
+      <span class="pill" id="headerRate">Tasa: 50.00 Bs/$</span>
+      <select id="planSelector" style="width: auto; padding: 5px 10px;" aria-label="Cambiar plan de prueba">
+        <option value="gratis">Plan: Gratis</option>
+        <option value="afiliado">Plan: Afiliado ($10)</option>
+        <option value="todo_incluido">Plan: Todo Incluido ($20)</option>
+      </select>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <main>
+    <!-- 1. EXPLORAR Y BUSCADOR DE LA COMUNIDAD -->
+    <section class="view active" id="view-explorar">
+      <h1>Explora tiendas y servicios de la comunidad</h1>
+      <p class="subtitle">Busca por producto, marca o necesidad (ejemplo: "Adidas", "zapatos", "sanes") y contacta directo.</p>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="¿Qué buscas hoy? Ej. zapatos Adidas, repuestos, sanes..." />
+        <button class="btn-primary" id="clearSearchBtn">Limpiar</button>
+      </div>
+
+      <div class="chips" id="categoryChips"></div>
+      <div class="grid" id="productsGrid"></div>
+    </section>
+
+    <!-- 2. MIS APPS (SUITE ESTILO SPOTIFY) -->
+    <section class="view" id="view-apps">
+      <h1>Suite de Herramientas</h1>
+      <p class="subtitle">Todas tus aplicaciones en un solo panel según tu nivel de acceso.</p>
+
+      <div class="grid" id="appsGrid"></div>
+      <div class="tool-panel" id="toolWorkspace">
+        <p class="muted">Selecciona una app disponible arriba para abrir su espacio de trabajo.</p>
+      </div>
+    </section>
+
+    <!-- 3. GANAR / AFILIADOS -->
+    <section class="view" id="view-ganar">
+      <h1>Centro de Afiliados y Comisiones</h1>
+      <p class="subtitle">Comparte tu enlace, ayuda a otras tiendas o emprendedores a entrar y gana por cada activación.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="muted">Comisión actual</div>
+          <div class="stat-val" id="commissionRateText">0%</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">Referido por</div>
+          <div class="stat-val" id="referredByText">Directo</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">Comisión estimada por Pase VIP ($20)</div>
+          <div class="stat-val" id="estimatedVipGain">$0.00</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 14px;">
+        <div>
+          <strong>Tu enlace de afiliado</strong>
+          <p class="muted" style="margin-top: 4px;">Cuando alguien abra tu enlace y active su plan, el código queda vinculado.</p>
+        </div>
+        <div class="form-grid">
+          <input type="text" id="referralLinkInput" readonly />
+          <button class="btn-primary" id="copyRefBtn">Copiar enlace</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Guión rápido para WhatsApp / Estados</strong>
+        <textarea id="promoScript" rows="4" readonly></textarea>
+        <button class="btn-secondary" id="copyScriptBtn">Copiar texto promocional</button>
+      </div>
+    </section>
+
+    <!-- 4. MI CUENTA -->
+    <section class="view" id="view-cuenta">
+      <h1>Mi Cuenta y Configuración</h1>
+      <p class="subtitle">Personaliza tu perfil, código de referido y tasa de referencia para cálculos en Bs.</p>
+
+      <div class="card">
+        <div class="form-grid">
+          <div>
+            <label class="muted">Nombre o tienda</label>
+            <input type="text" id="profileName" />
+          </div>
+          <div>
+            <label class="muted">Código de referido</label>
+            <input type="text" id="profileCode" />
+          </div>
+          <div>
+            <label class="muted">Ciudad / Zona</label>
+            <input type="text" id="profileCity" />
+          </div>
+          <div>
+            <label class="muted">Tasa de cambio (Bs por $1)</label>
+            <input type="number" step="0.01" id="profileRate" />
+          </div>
+        </div>
+        <button class="btn-primary" id="saveProfileBtn" style="margin-top: 8px;">Guardar cambios</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="view-explorar">
+      <span>Explorar</span>
+    </button>
+    <button class="nav-btn" data-target="view-apps">
+      <span>Mis Apps</span>
+    </button>
+    <button class="nav-btn" data-target="view-ganar">
+      <span>Ganar</span>
+    </button>
+    <button class="nav-btn" data-target="view-cuenta">
+      <span>Mi Cuenta</span>
+    </button>
+  </nav>
+
+  <script>
+    // 1. ESTADO INICIAL (Reemplazable por Firebase Firestore)
+    const STORAGE_KEY = "red_emprende_state_v1";
+
+    const defaultState = {
+      plan: "gratis", // "gratis" | "afiliado" | "todo_incluido"
+      rate: 50.0,
+      referredBy: null,
+      profile: {
+        name: "Emprendedor Local",
+        code: "MIENLACE",
+        city: "Carache, Trujillo",
+        whatsapp: "584120000000"
+      },
+      categories: ["Todos", "Calzado y Ropa", "Finanzas y Sanes", "Hogar y Otros"],
+      selectedCategory: "Todos",
+      products: [
+        {
+          id: "p1",
+          title: "Zapatos Deportivos Adidas Runfalcon",
+          store: "Calzados Andes",
+          city: "Trujillo",
+          category: "Calzado y Ropa",
+          priceUsd: 45,
+          whatsapp: "584120000001",
+          verified: true,
+          featured: true,
+          keywords: ["zapatos", "adidas", "deportivos", "calzado", "tenis"]
+        },
+        {
+          id: "p2",
+          title: "San Quincenal Organizado ($20/cuota)",
+          store: "Ahorro Claro",
+          city: "Valera",
+          category: "Finanzas y Sanes",
+          priceUsd: 20,
+          whatsapp: "584120000002",
+          verified: true,
+          featured: false,
+          keywords: ["san", "sanes", "ahorro", "cooperativa", "cuotas"]
+        },
+        {
+          id: "p3",
+          title: "Organizador Multiuso para Cocina",
+          store: "Hogar Práctico",
+          city: "Carache",
+          category: "Hogar y Otros",
+          priceUsd: 14,
+          whatsapp: "584120000003",
+          verified: false,
+          featured: false,
+          keywords: ["hogar", "cocina", "organizador", "utensilios"]
+        }
+      ],
+      sanes: [
+        { name: "San Familiar Diciembre", quotaUsd: 10, members: 8 }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return saved ? { ...defaultState, ...saved, profile: { ...defaultState.profile, ...(saved.profile || {}) } } : structuredClone(defaultState);
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    // Capturar parámetro ?ref= en la URL para atribución de afiliados
+    const urlParams = new URLSearchParams(window.location.search);
+    const refParam = urlParams.get("ref");
+    if (refParam && !state.referredBy) {
+      state.referredBy = refParam.trim().toUpperCase();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function formatBs(usd) {
+      return (Number(usd || 0) * Number(state.rate || 1)).toLocaleString("es-VE", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    // 2. NAVEGACIÓN ENTRE VISTAS
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const targetId = btn.dataset.target;
+        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+
+    // 3. VISTA 1: BUSCADOR Y VITRINA DE LA COMUNIDAD
+    function renderCategories() {
+      const wrap = document.getElementById("categoryChips");
+      wrap.innerHTML = state.categories
+        .map((cat) => {
+          const active = state.selectedCategory === cat ? "active" : "";
+          return `<button class="chip ${active}" data-cat="${cat}">${cat}</button>`;
+        })
+        .join("");
+
+      wrap.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.selectedCategory = chip.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filtered = state.products
+        .filter((item) => {
+          const matchesCat = state.selectedCategory === "Todos" || item.category === state.selectedCategory;
+          const haystack = [
+            item.title,
+            item.store,
+            item.city,
+            item.category,
+            ...(item.keywords || [])
+          ].join(" ").toLowerCase();
+          const matchesQuery = !q || haystack.includes(q);
+          return matchesCat && matchesQuery;
+        })
+        .sort((a, b) => Number(b.featured) - Number(a.featured));
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><p class="muted">No encontramos resultados para "${q}". Prueba con otra palabra o categoría.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const waMsg = encodeURIComponent(`Hola ${item.store}, vi "${item.title}" en RedEmprende y quiero más información.`);
+          return `
+            <article class="card ${item.featured ? "featured" : ""}">
+              <div>
+                <div class="badge-row" style="margin-bottom: 8px;">
+                  ${item.featured ? `<span class="badge green">Destacado</span>` : ""}
+                  ${item.verified ? `<span class="badge">Tienda verificada</span>` : `<span class="badge">Comunidad</span>`}
+                  <span class="badge">${item.city}</span>
+                </div>
+                <h3 style="font-size: 1rem; margin-bottom: 4px;">${item.title}</h3>
+                <p class="muted">${item.store}</p>
+              </div>
+              <div>
+                <div class="price">$${item.priceUsd} <span class="muted">(${formatBs(item.priceUsd)} Bs)</span></div>
+                <a href="https://wa.me/${item.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" style="display:block; margin-top:8px;">
+                  <button class="btn-primary" style="width:100%;">Consultar por WhatsApp</button>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderProducts);
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      state.selectedCategory = "Todos";
+      renderCategories();
+      renderProducts();
+    });
+
+    // 4. VISTA 2: SUITE ESTILO SPOTIFY (MÓDULOS Y BLOQUEOS POR PLAN)
+    const appsCatalog = [
+      {
+        id: "sanes",
+        title: "Gestor de Sanes",
+        desc: "Organiza grupos de ahorro, cuotas y turnos con cálculo en Bs.",
+        requiredPlan: "todo_incluido"
+      },
+      {
+        id: "catalogo",
+        title: "Publicar en el Buscador",
+        desc: "Agrega productos o servicios para que aparezcan en las búsquedas.",
+        requiredPlan: "todo_incluido"
+      },
+      {
+        id: "calculadora",
+        title: "Calculadora Bimoneda",
+        desc: "Calcula precios de venta, margen y conversión USD / Bs al instante.",
+        requiredPlan: "gratis"
+      },
+      {
+        id: "academia",
+        title: "Academia Afiliado",
+        desc: "Ruta de 7 días, guiones y material listo para promocionar.",
+        requiredPlan: "afiliado"
+      }
+    ];
+
+    const planRank = { gratis: 0, afiliado: 1, todo_incluido: 2 };
+
+    function hasAccess(requiredPlan) {
+      return planRank[state.plan] >= planRank[requiredPlan];
+    }
+
+    function renderApps() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = appsCatalog
+        .map((app) => {
+          const unlocked = hasAccess(app.requiredPlan);
+          return `
+            <div class="card ${unlocked ? "" : "locked"}">
+              <div>
+                <div class="badge-row" style="margin-bottom: 8px;">
+                  <span class="badge ${unlocked ? "green" : "warn"}">${unlocked ? "Disponible" : "Requiere " + app.requiredPlan.replace("_", " ")}</span>
+                </div>
+                <h3 style="font-size: 1rem; margin-bottom: 4px;">${app.title}</h3>
+                <p class="muted">${app.desc}</p>
+              </div>
+              <button class="${unlocked ? "btn-blue" : "btn-secondary"}" data-app="${app.id}">
+                ${unlocked ? "Abrir app" : "Ver plan requerido"}
+              </button>
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll("button[data-app]").forEach((btn) => {
+        btn.addEventListener("click", () => openApp(btn.dataset.app));
+      });
+    }
+
+    function openApp(appId) {
+      const app = appsCatalog.find((a) => a.id === appId);
+      const panel = document.getElementById("toolWorkspace");
+
+      if (!hasAccess(app.requiredPlan)) {
+        panel.innerHTML = `
+          <h3>${app.title} — Acceso restringido</h3>
+          <p class="muted" style="margin: 8px 0 12px;">Este módulo requiere el plan <strong>${app.requiredPlan.replace("_", " ")}</strong>. Puedes cambiar el plan arriba para probarlo.</p>
+          <button class="btn-primary" id="quickUpgradeBtn">Activar Plan Todo Incluido (Prueba)</button>
+        `;
+        document.getElementById("quickUpgradeBtn").addEventListener("click", () => {
+          state.plan = "todo_incluido";
+          syncAll();
+          openApp(appId);
+          showToast("Plan Todo Incluido activado en modo prueba");
+        });
+        return;
+      }
+
+      if (appId === "calculadora") {
+        panel.innerHTML = `
+          <h3>Calculadora Bimoneda</h3>
+          <p class="muted">Calcula precio de venta y equivalente en Bolívares.</p>
+          <div class="form-grid">
+            <div>
+              <label class="muted">Costo base ($)</label>
+              <input type="number" id="calcCost" value="10" min="0" step="0.5" />
+            </div>
+            <div>
+              <label class="muted">Margen deseado (%)</label>
+              <input type="number" id="calcMargin" value="35" min="0" step="1" />
+            </div>
+          </div>
+          <div style="margin-top: 12px;" id="calcResult"></div>
+        `;
+        const updateCalc = () => {
+          const cost = Number(document.getElementById("calcCost").value || 0);
+          const margin = Number(document.getElementById("calcMargin").value || 0);
+          const saleUsd = cost * (1 + margin / 100);
+          document.getElementById("calcResult").innerHTML = `
+            <p><strong>Precio sugerido:</strong> $${saleUsd.toFixed(2)} — <strong>${formatBs(saleUsd)} Bs</strong></p>
+          `;
+        };
+        document.getElementById("calcCost").addEventListener("input", updateCalc);
+        document.getElementById("calcMargin").addEventListener("input", updateCalc);
+        updateCalc();
+      }
+
+      if (appId === "catalogo") {
+        panel.innerHTML = `
+          <h3>Publicar en el Buscador de la Comunidad</h3>
+          <div class="form-grid">
+            <input type="text" id="newProdTitle" placeholder="Título (ej. Zapatos Nike)" />
+            <input type="text" id="newProdKeywords" placeholder="Palabras clave (ej. zapatos, nike, deporte)" />
+            <input type="number" id="newProdPrice" placeholder="Precio en USD (ej. 35)" />
+            <select id="newProdCat">
+              <option value="Calzado y Ropa">Calzado y Ropa</option>
+              <option value="Finanzas y Sanes">Finanzas y Sanes</option>
+              <option value="Hogar y Otros">Hogar y Otros</option>
+            </select>
+          </div>
+          <button class="btn-primary" id="addProdBtn" style="margin-top: 10px;">Publicar en Explorar</button>
+        `;
+        document.getElementById("addProdBtn").addEventListener("click", () => {
+          const title = document.getElementById("newProdTitle").value.trim();
+          const kwRaw = document.getElementById("newProdKeywords").value.trim().toLowerCase();
+          const priceUsd = Number(document.getElementById("newProdPrice").value || 0);
+          const category = document.getElementById("newProdCat").value;
+
+          if (!title || priceUsd <= 0) {
+            showToast("Completa título y precio válido");
+            return;
+          }
+
+          state.products.unshift({
+            id: "p_" + Date.now(),
+            title,
+            store: state.profile.name,
+            city: state.profile.city,
+            category,
+            priceUsd,
+            whatsapp: state.profile.whatsapp,
+            verified: true,
+            featured: false,
+            keywords: kwRaw ? kwRaw.split(",").map((s) => s.trim()) : title.toLowerCase().split(" ")
+          });
+
+          saveState();
+          renderProducts();
+          showToast("Publicado en el buscador");
+        });
+      }
+
+      if (appId === "sanes") {
+        panel.innerHTML = `
+          <h3>Gestor de Sanes</h3>
+          <div class="form-grid">
+            <input type="text" id="sanName" placeholder="Nombre del san" />
+            <input type="number" id="sanQuota" placeholder="Cuota en USD" />
+            <input type="number" id="sanMembers" placeholder="Participantes" />
+          </div>
+          <button class="btn-primary" id="addSanBtn" style="margin-top: 10px;">Crear grupo de san</button>
+          <div style="margin-top: 14px;" id="sanList">
+            ${state.sanes.map((s) => `<p class="muted">• <strong>${s.name}</strong> — $${s.quotaUsd}/turno (${s.members} cupos)</p>`).join("")}
+          </div>
+        `;
+        document.getElementById("addSanBtn").addEventListener("click", () => {
+          const name = document.getElementById("sanName").value.trim();
+          const quotaUsd = Number(document.getElementById("sanQuota").value || 0);
+          const members = Number(document.getElementById("sanMembers").value || 0);
+          if (!name || quotaUsd <= 0 || members <= 0) return;
+          state.sanes.push({ name, quotaUsd, members });
+          saveState();
+          openApp("sanes");
+          showToast("Grupo de san guardado");
+        });
+      }
+
+      if (appId === "academia") {
+        panel.innerHTML = `
+          <h3>Academia Afiliado Express — Ruta de 7 Días</h3>
+          <p class="muted" style="margin-top: 6px;">1. Configura tu enlace en la pestaña Ganar. 2. Publica 1 estado o video corto diario mostrando cómo funciona el buscador y las herramientas. 3. Responde dudas por WhatsApp con claridad y haz seguimiento.</p>
+        `;
+      }
+    }
+
+    // 5. VISTA 3: AFILIADOS Y COMISIONES
+    function renderAffiliates() {
+      const ratePct = state.plan === "todo_incluido" ? 70 : state.plan === "afiliado" ? 60 : 0;
+      const vipGain = (20 * ratePct) / 100;
+      const baseUrl = window.location.origin + window.location.pathname;
+      const refLink = `${baseUrl}?ref=${encodeURIComponent(state.profile.code || "MIENLACE")}`;
+
+      document.getElementById("commissionRateText").textContent = `${ratePct}%`;
+      document.getElementById("referredByText").textContent = state.referredBy || "Directo";
+      document.getElementById("estimatedVipGain").textContent = `$${vipGain.toFixed(2)}`;
+      document.getElementById("referralLinkInput").value = refLink;
+      document.getElementById("promoScript").value =
+        `¿Buscas herramientas para tu negocio o quieres ganar comisiones recomendando una plataforma completa? Mira ${state.profile.name} aquí: ${refLink}`;
+    }
+
+    document.getElementById("copyRefBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("referralLinkInput").value);
+      showToast("Enlace de afiliado copiado");
+    });
+
+    document.getElementById("copyScriptBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("promoScript").value);
+      showToast("Guión promocional copiado");
+    });
+
+    // 6. VISTA 4: CUENTA Y CONFIGURACIÓN
+    function renderProfile() {
+      document.getElementById("planSelector").value = state.plan;
+      document.getElementById("headerRate").textContent = `Tasa: ${Number(state.rate).toFixed(2)} Bs/$`;
+      document.getElementById("profileName").value = state.profile.name;
+      document.getElementById("profileCode").value = state.profile.code;
+      document.getElementById("profileCity").value = state.profile.city;
+      document.getElementById("profileRate").value = state.rate;
+    }
+
+    document.getElementById("planSelector").addEventListener("change", (e) => {
+      state.plan = e.target.value;
+      saveState();
+      syncAll();
+      showToast(`Plan cambiado a ${state.plan.replace("_", " ")}`);
+    });
+
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      state.profile.name = document.getElementById("profileName").value.trim() || "Emprendedor Local";
+      state.profile.code = (document.getElementById("profileCode").value.trim() || "MIENLACE").toUpperCase();
+      state.profile.city = document.getElementById("profileCity").value.trim() || "Venezuela";
+      const nextRate = Number(document.getElementById("profileRate").value);
+      if (nextRate > 0) state.rate = nextRate;
+      saveState();
+      syncAll();
+      showToast("Perfil y tasa guardados");
+    });
+
+    function syncAll() {
+      renderProfile();
+      renderCategories();
+      renderProducts();
+      renderApps();
+      renderAffiliates();
+    }
+
+    syncAll();
+    saveState();
+  </script>
+</body>
+</html>

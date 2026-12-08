@@ -3,127 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Comunidad Emprendedora — Ecosistema y Suite</title>
+  <title>EstudioEmprende — Ecosistema Comunitario</title>
   <style>
     :root {
-      --bg: #0f1115;
-      --surface: #181b22;
-      --surface-2: #222733;
-      --text: #f4f6fb;
-      --muted: #9aa3b2;
-      --accent: #1db954;
-      --accent-2: #3b82f6;
-      --warn: #f59e0b;
-      --border: rgba(255, 255, 255, 0.08);
-      --radius: 14px;
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef1f7;
+      --ink: #0f172a;
+      --muted: #5b6578;
+      --line: #e2e7f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 14px 30px rgba(37, 99, 235, 0.10);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
 
     body {
       background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      line-height: 1.45;
+      color: var(--ink);
+      padding-bottom: 86px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Encabezado */
-    header {
+    /* Barra superior limpia tipo Behance / Sketch */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(15, 17, 21, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
-    .brand {
+    .logo {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
     }
 
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--accent);
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #06b6d4);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 800;
     }
 
-    .header-meta {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
+    .top-search {
+      flex: 1;
+      min-width: 220px;
+      max-width: 500px;
+      position: relative;
     }
 
-    .pill {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      color: var(--text);
-    }
-
-    select, input, textarea {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.92rem;
+    .top-search input {
       width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 0.92rem;
+      color: var(--ink);
+      transition: all 0.18s ease;
+    }
+
+    .top-search input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rate-tag {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    select, input:not(.top-search input), textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
     }
 
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
-      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
       font-weight: 600;
-      font-size: 0.9rem;
-      transition: transform 0.12s ease, opacity 0.15s ease;
-    }
-
-    button:active {
-      transform: scale(0.98);
+      font-size: 0.88rem;
+      transition: all 0.16s ease;
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #08130c;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-blue {
-      background: var(--accent-2);
+      background: var(--primary);
       color: #fff;
     }
 
-    /* Contenedor principal */
-    main {
-      max-width: 1080px;
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .btn-soft:hover {
+      background: #e2e7f0;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    /* Contenedor */
+    .container {
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 18px 16px;
+      padding: 24px 20px;
     }
 
     .view {
@@ -134,489 +185,507 @@
       display: block;
     }
 
-    h1 {
-      font-size: 1.35rem;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-
-    /* Buscador y filtros */
-    .search-box {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .chips {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-
-    .chip {
+    .hero-strip {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      white-space: nowrap;
-      font-size: 0.84rem;
-    }
-
-    .chip.active {
-      background: var(--accent);
-      color: #08130c;
-      font-weight: 700;
-      border-color: transparent;
-    }
-
-    /* Cuadrículas y tarjetas */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card.featured {
-      border-color: rgba(29, 185, 84, 0.55);
-    }
-
-    .card.locked {
-      opacity: 0.72;
-    }
-
-    .badge-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .badge {
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-
-    .badge.green {
-      background: rgba(29, 185, 84, 0.16);
-      color: #5be38a;
-    }
-
-    .badge.warn {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-    }
-
-    .price {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text);
+    .hero-strip h1 {
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
     }
 
     .muted {
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.9rem;
     }
 
-    /* Panel de herramienta activa */
-    .tool-panel {
-      margin-top: 20px;
+    /* Filtros tipo Behance / Pinterest */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .filter-pill.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    /* Cuadrícula limpia de tarjetas */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+      border-color: #cbd5e1;
+    }
+
+    .card.locked {
+      opacity: 0.76;
+    }
+
+    .cover-box {
+      height: 112px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .cover-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--muted);
+    }
+
+    .badge.emerald {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+
+    .badge.amber {
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+
+    .price-line {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .price-sub {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .workspace {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-top: 12px;
     }
 
-    .stat-box {
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
     }
 
-    .stat-val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-top: 4px;
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 6px;
     }
 
-    /* Barra inferior de navegación */
-    nav.bottom-nav {
+    /* Navegación inferior */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(20, 24, 31, 0.96);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--line);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px;
+      padding: 8px 6px;
     }
 
-    .nav-btn {
+    .nav-item {
       background: transparent;
       color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
       padding: 6px 4px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
+    .nav-item.active {
+      color: var(--primary);
     }
 
     .toast {
       position: fixed;
-      top: 68px;
-      right: 16px;
+      top: 74px;
+      right: 20px;
       z-index: 40;
-      background: var(--accent);
-      color: #07120b;
-      font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
       display: none;
+      box-shadow: var(--shadow);
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>RedEmprende</span>
-    </div>
-    <div class="header-meta">
-      <span class="pill" id="headerRate">Tasa: 50.00 Bs/$</span>
-      <select id="planSelector" style="width: auto; padding: 5px 10px;" aria-label="Cambiar plan de prueba">
-        <option value="gratis">Plan: Gratis</option>
-        <option value="afiliado">Plan: Afiliado ($10)</option>
-        <option value="todo_incluido">Plan: Todo Incluido ($20)</option>
-      </select>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo">
+        <span class="logo-mark">E</span>
+        <span>EstudioEmprende</span>
+      </div>
+
+      <div class="top-search">
+        <input type="search" id="searchInput" placeholder="Buscar productos, marcas o sanes (ej. Adidas, zapatos)..." />
+      </div>
+
+      <div class="top-actions">
+        <span class="rate-tag" id="ratePill">Tasa: 50.00 Bs/$</span>
+        <select id="planSelect" style="width: auto; padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;">
+          <option value="gratis">Plan: Gratis</option>
+          <option value="afiliado">Plan: Afiliado ($10)</option>
+          <option value="todo_incluido">Plan: Todo Incluido ($20)</option>
+        </select>
+      </div>
     </div>
   </header>
 
   <div class="toast" id="toast"></div>
 
-  <main>
-    <!-- 1. EXPLORAR Y BUSCADOR DE LA COMUNIDAD -->
+  <main class="container">
+    <!-- EXPLORAR -->
     <section class="view active" id="view-explorar">
-      <h1>Explora tiendas y servicios de la comunidad</h1>
-      <p class="subtitle">Busca por producto, marca o necesidad (ejemplo: "Adidas", "zapatos", "sanes") y contacta directo.</p>
-
-      <div class="search-box">
-        <input type="search" id="searchInput" placeholder="¿Qué buscas hoy? Ej. zapatos Adidas, repuestos, sanes..." />
-        <button class="btn-primary" id="clearSearchBtn">Limpiar</button>
-      </div>
-
-      <div class="chips" id="categoryChips"></div>
-      <div class="grid" id="productsGrid"></div>
-    </section>
-
-    <!-- 2. MIS APPS (SUITE ESTILO SPOTIFY) -->
-    <section class="view" id="view-apps">
-      <h1>Suite de Herramientas</h1>
-      <p class="subtitle">Todas tus aplicaciones en un solo panel según tu nivel de acceso.</p>
-
-      <div class="grid" id="appsGrid"></div>
-      <div class="tool-panel" id="toolWorkspace">
-        <p class="muted">Selecciona una app disponible arriba para abrir su espacio de trabajo.</p>
-      </div>
-    </section>
-
-    <!-- 3. GANAR / AFILIADOS -->
-    <section class="view" id="view-ganar">
-      <h1>Centro de Afiliados y Comisiones</h1>
-      <p class="subtitle">Comparte tu enlace, ayuda a otras tiendas o emprendedores a entrar y gana por cada activación.</p>
-
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="muted">Comisión actual</div>
-          <div class="stat-val" id="commissionRateText">0%</div>
-        </div>
-        <div class="stat-box">
-          <div class="muted">Referido por</div>
-          <div class="stat-val" id="referredByText">Directo</div>
-        </div>
-        <div class="stat-box">
-          <div class="muted">Comisión estimada por Pase VIP ($20)</div>
-          <div class="stat-val" id="estimatedVipGain">$0.00</div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom: 14px;">
+      <div class="hero-strip">
         <div>
-          <strong>Tu enlace de afiliado</strong>
-          <p class="muted" style="margin-top: 4px;">Cuando alguien abra tu enlace y active su plan, el código queda vinculado.</p>
+          <h1>Comunidad, tiendas y herramientas en un solo lugar</h1>
+          <p class="muted">Explora ofertas de emprendedores verificados o abre tu suite de trabajo.</p>
         </div>
-        <div class="form-grid">
-          <input type="text" id="referralLinkInput" readonly />
-          <button class="btn-primary" id="copyRefBtn">Copiar enlace</button>
+        <button class="btn-primary" id="goAppsBtn">Abrir Suite de Apps</button>
+      </div>
+
+      <div class="filter-bar" id="categoryBar"></div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <!-- SUITE ESTILO SPOTIFY -->
+    <section class="view" id="view-apps">
+      <div class="hero-strip">
+        <div>
+          <h1>Suite Todo Incluido</h1>
+          <p class="muted">Cambia entre tus herramientas según el plan activo de tu cuenta.</p>
         </div>
       </div>
 
-      <div class="card">
-        <strong>Guión rápido para WhatsApp / Estados</strong>
-        <textarea id="promoScript" rows="4" readonly></textarea>
-        <button class="btn-secondary" id="copyScriptBtn">Copiar texto promocional</button>
+      <div class="grid" id="suiteGrid"></div>
+      <div class="workspace" id="workspaceBox">
+        <p class="muted">Elige una herramienta arriba para comenzar a usarla.</p>
       </div>
     </section>
 
-    <!-- 4. MI CUENTA -->
+    <!-- AFILIADOS -->
+    <section class="view" id="view-ganar">
+      <div class="hero-strip">
+        <div>
+          <h1>Red de Afiliados</h1>
+          <p class="muted">Comparte tu enlace y gana comisiones por cada acceso activado.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="muted">Comisión activa</div>
+          <div class="kpi-value" id="kpiComm">0%</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">Referido por</div>
+          <div class="kpi-value" id="kpiRefBy">Directo</div>
+        </div>
+        <div class="kpi">
+          <div class="muted">Ganancia por Pase VIP ($20)</div>
+          <div class="kpi-value" id="kpiVip">$0.00</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <div>
+          <h3>Tu enlace personal</h3>
+          <p class="muted" style="margin-top: 4px;">Envía este enlace a tiendas o emprendedores interesados.</p>
+        </div>
+        <div class="form-grid">
+          <input type="text" id="refUrlInput" readonly />
+          <button class="btn-primary" id="copyUrlBtn">Copiar enlace</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Mensaje listo para compartir</h3>
+        <textarea id="shareText" rows="3" readonly></textarea>
+        <button class="btn-soft" id="copyMsgBtn">Copiar mensaje</button>
+      </div>
+    </section>
+
+    <!-- CUENTA -->
     <section class="view" id="view-cuenta">
-      <h1>Mi Cuenta y Configuración</h1>
-      <p class="subtitle">Personaliza tu perfil, código de referido y tasa de referencia para cálculos en Bs.</p>
+      <div class="hero-strip">
+        <div>
+          <h1>Configuración de Cuenta</h1>
+          <p class="muted">Actualiza tu nombre o tienda, código de afiliado, ciudad y tasa de cambio.</p>
+        </div>
+      </div>
 
       <div class="card">
         <div class="form-grid">
           <div>
-            <label class="muted">Nombre o tienda</label>
-            <input type="text" id="profileName" />
+            <label class="muted">Nombre o marca</label>
+            <input type="text" id="accName" />
           </div>
           <div>
-            <label class="muted">Código de referido</label>
-            <input type="text" id="profileCode" />
+            <label class="muted">Código de afiliado</label>
+            <input type="text" id="accCode" />
           </div>
           <div>
-            <label class="muted">Ciudad / Zona</label>
-            <input type="text" id="profileCity" />
+            <label class="muted">Ciudad</label>
+            <input type="text" id="accCity" />
           </div>
           <div>
-            <label class="muted">Tasa de cambio (Bs por $1)</label>
-            <input type="number" step="0.01" id="profileRate" />
+            <label class="muted">Tasa de cambio (Bs/$)</label>
+            <input type="number" step="0.01" id="accRate" />
           </div>
         </div>
-        <button class="btn-primary" id="saveProfileBtn" style="margin-top: 8px;">Guardar cambios</button>
+        <button class="btn-primary" id="saveAccBtn">Guardar configuración</button>
       </div>
     </section>
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="view-explorar">
-      <span>Explorar</span>
-    </button>
-    <button class="nav-btn" data-target="view-apps">
-      <span>Mis Apps</span>
-    </button>
-    <button class="nav-btn" data-target="view-ganar">
-      <span>Ganar</span>
-    </button>
-    <button class="nav-btn" data-target="view-cuenta">
-      <span>Mi Cuenta</span>
-    </button>
+    <button class="nav-item active" data-view="view-explorar">Explorar</button>
+    <button class="nav-item" data-view="view-apps">Mis Apps</button>
+    <button class="nav-item" data-view="view-ganar">Ganar</button>
+    <button class="nav-item" data-view="view-cuenta">Cuenta</button>
   </nav>
 
   <script>
-    // 1. ESTADO INICIAL (Reemplazable por Firebase Firestore)
-    const STORAGE_KEY = "red_emprende_state_v1";
-
-    const defaultState = {
-      plan: "gratis", // "gratis" | "afiliado" | "todo_incluido"
+    const KEY = "estudio_emprende_v1";
+    const initial = {
+      plan: "gratis",
       rate: 50.0,
       referredBy: null,
-      profile: {
-        name: "Emprendedor Local",
-        code: "MIENLACE",
-        city: "Carache, Trujillo",
+      selectedCategory: "Todos",
+      categories: ["Todos", "Calzado y Moda", "Sanes y Ahorro", "Hogar y Servicios"],
+      account: {
+        name: "Tienda Comunidad",
+        code: "MIRED26",
+        city: "Trujillo",
         whatsapp: "584120000000"
       },
-      categories: ["Todos", "Calzado y Ropa", "Finanzas y Sanes", "Hogar y Otros"],
-      selectedCategory: "Todos",
-      products: [
+      items: [
         {
-          id: "p1",
-          title: "Zapatos Deportivos Adidas Runfalcon",
-          store: "Calzados Andes",
+          id: "1",
+          title: "Zapatos Adidas Runfalcon Originales",
+          store: "Paso Firme Store",
           city: "Trujillo",
-          category: "Calzado y Ropa",
+          category: "Calzado y Moda",
           priceUsd: 45,
           whatsapp: "584120000001",
           verified: true,
-          featured: true,
-          keywords: ["zapatos", "adidas", "deportivos", "calzado", "tenis"]
+          tags: ["zapatos", "adidas", "deportivos", "calzado"]
         },
         {
-          id: "p2",
-          title: "San Quincenal Organizado ($20/cuota)",
-          store: "Ahorro Claro",
+          id: "2",
+          title: "San Quincenal de $25 — Grupo Organizado",
+          store: "Sanes al Día",
           city: "Valera",
-          category: "Finanzas y Sanes",
-          priceUsd: 20,
+          category: "Sanes y Ahorro",
+          priceUsd: 25,
           whatsapp: "584120000002",
           verified: true,
-          featured: false,
-          keywords: ["san", "sanes", "ahorro", "cooperativa", "cuotas"]
+          tags: ["san", "sanes", "ahorro", "cuotas"]
         },
         {
-          id: "p3",
-          title: "Organizador Multiuso para Cocina",
-          store: "Hogar Práctico",
+          id: "3",
+          title: "Set de Organización para Hogar",
+          store: "Espacio Limpio",
           city: "Carache",
-          category: "Hogar y Otros",
-          priceUsd: 14,
+          category: "Hogar y Servicios",
+          priceUsd: 16,
           whatsapp: "584120000003",
           verified: false,
-          featured: false,
-          keywords: ["hogar", "cocina", "organizador", "utensilios"]
+          tags: ["hogar", "organizador", "casa"]
         }
       ],
-      sanes: [
-        { name: "San Familiar Diciembre", quotaUsd: 10, members: 8 }
-      ]
+      sanes: [{ title: "San Fin de Año", quota: 15, spots: 10 }]
     };
 
-    function loadState() {
+    function load() {
       try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return saved ? { ...defaultState, ...saved, profile: { ...defaultState.profile, ...(saved.profile || {}) } } : structuredClone(defaultState);
+        const raw = JSON.parse(localStorage.getItem(KEY));
+        return raw ? { ...initial, ...raw, account: { ...initial.account, ...(raw.account || {}) } } : structuredClone(initial);
       } catch {
-        return structuredClone(defaultState);
+        return structuredClone(initial);
       }
     }
 
-    let state = loadState();
-
-    // Capturar parámetro ?ref= en la URL para atribución de afiliados
-    const urlParams = new URLSearchParams(window.location.search);
-    const refParam = urlParams.get("ref");
-    if (refParam && !state.referredBy) {
-      state.referredBy = refParam.trim().toUpperCase();
+    let state = load();
+    const refFromUrl = new URLSearchParams(window.location.search).get("ref");
+    if (refFromUrl && !state.referredBy) {
+      state.referredBy = refFromUrl.trim().toUpperCase();
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function persist() {
+      localStorage.setItem(KEY, JSON.stringify(state));
     }
 
-    function showToast(msg) {
+    function notify(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2200);
+      clearTimeout(window.__nTimer);
+      window.__nTimer = setTimeout(() => (el.style.display = "none"), 2200);
     }
 
-    function formatBs(usd) {
+    function toBs(usd) {
       return (Number(usd || 0) * Number(state.rate || 1)).toLocaleString("es-VE", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
     }
 
-    // 2. NAVEGACIÓN ENTRE VISTAS
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        const targetId = btn.dataset.target;
-        document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-        document.getElementById(targetId).classList.add("active");
+    function switchView(viewId) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(viewId).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === viewId);
       });
+    }
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    // 3. VISTA 1: BUSCADOR Y VITRINA DE LA COMUNIDAD
+    document.getElementById("goAppsBtn").addEventListener("click", () => switchView("view-apps"));
+
     function renderCategories() {
-      const wrap = document.getElementById("categoryChips");
-      wrap.innerHTML = state.categories
-        .map((cat) => {
-          const active = state.selectedCategory === cat ? "active" : "";
-          return `<button class="chip ${active}" data-cat="${cat}">${cat}</button>`;
-        })
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = state.categories
+        .map((c) => `<button class="filter-pill ${state.selectedCategory === c ? "active" : ""}" data-c="${c}">${c}</button>`)
         .join("");
 
-      wrap.querySelectorAll(".chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          state.selectedCategory = chip.dataset.cat;
+      bar.querySelectorAll(".filter-pill").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          state.selectedCategory = pill.dataset.c;
           renderCategories();
-          renderProducts();
+          renderCatalog();
         });
       });
     }
 
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("productsGrid");
+    function renderCatalog() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("catalogGrid");
 
-      const filtered = state.products
-        .filter((item) => {
-          const matchesCat = state.selectedCategory === "Todos" || item.category === state.selectedCategory;
-          const haystack = [
-            item.title,
-            item.store,
-            item.city,
-            item.category,
-            ...(item.keywords || [])
-          ].join(" ").toLowerCase();
-          const matchesQuery = !q || haystack.includes(q);
-          return matchesCat && matchesQuery;
-        })
-        .sort((a, b) => Number(b.featured) - Number(a.featured));
+      const matches = state.items.filter((item) => {
+        const catOk = state.selectedCategory === "Todos" || item.category === state.selectedCategory;
+        const text = [item.title, item.store, item.city, item.category, ...(item.tags || [])].join(" ").toLowerCase();
+        return catOk && (!query || text.includes(query));
+      });
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="card"><p class="muted">No encontramos resultados para "${q}". Prueba con otra palabra o categoría.</p></div>`;
+      if (!matches.length) {
+        grid.innerHTML = `<div class="card"><p class="muted">Sin resultados para "${query}". Intenta con otra palabra clave.</p></div>`;
         return;
       }
 
-      grid.innerHTML = filtered
+      grid.innerHTML = matches
         .map((item) => {
-          const waMsg = encodeURIComponent(`Hola ${item.store}, vi "${item.title}" en RedEmprende y quiero más información.`);
+          const wa = `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(`Hola ${item.store}, vi "${item.title}" en EstudioEmprende.`)}`;
           return `
-            <article class="card ${item.featured ? "featured" : ""}">
+            <article class="card">
               <div>
-                <div class="badge-row" style="margin-bottom: 8px;">
-                  ${item.featured ? `<span class="badge green">Destacado</span>` : ""}
-                  ${item.verified ? `<span class="badge">Tienda verificada</span>` : `<span class="badge">Comunidad</span>`}
-                  <span class="badge">${item.city}</span>
+                <div class="cover-box" style="margin-bottom: 12px;">
+                  <span class="cover-label">${item.category}</span>
+                  <span class="badge ${item.verified ? "emerald" : ""}">${item.verified ? "Verificado" : "Comunidad"}</span>
                 </div>
                 <h3 style="font-size: 1rem; margin-bottom: 4px;">${item.title}</h3>
-                <p class="muted">${item.store}</p>
+                <p class="muted">${item.store} · ${item.city}</p>
               </div>
               <div>
-                <div class="price">$${item.priceUsd} <span class="muted">(${formatBs(item.priceUsd)} Bs)</span></div>
-                <a href="https://wa.me/${item.whatsapp}?text=${waMsg}" target="_blank" rel="noopener" style="display:block; margin-top:8px;">
-                  <button class="btn-primary" style="width:100%;">Consultar por WhatsApp</button>
+                <div class="price-line">$${item.priceUsd} <span class="price-sub">/ ${toBs(item.priceUsd)} Bs</span></div>
+                <a href="${wa}" target="_blank" rel="noopener" style="display:block; margin-top:10px;">
+                  <button class="btn-primary" style="width:100%;">Contactar tienda</button>
                 </a>
               </div>
             </article>
@@ -625,264 +694,205 @@
         .join("");
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
-      document.getElementById("searchInput").value = "";
-      state.selectedCategory = "Todos";
-      renderCategories();
-      renderProducts();
-    });
+    document.getElementById("searchInput").addEventListener("input", renderCatalog);
 
-    // 4. VISTA 2: SUITE ESTILO SPOTIFY (MÓDULOS Y BLOQUEOS POR PLAN)
-    const appsCatalog = [
-      {
-        id: "sanes",
-        title: "Gestor de Sanes",
-        desc: "Organiza grupos de ahorro, cuotas y turnos con cálculo en Bs.",
-        requiredPlan: "todo_incluido"
-      },
-      {
-        id: "catalogo",
-        title: "Publicar en el Buscador",
-        desc: "Agrega productos o servicios para que aparezcan en las búsquedas.",
-        requiredPlan: "todo_incluido"
-      },
-      {
-        id: "calculadora",
-        title: "Calculadora Bimoneda",
-        desc: "Calcula precios de venta, margen y conversión USD / Bs al instante.",
-        requiredPlan: "gratis"
-      },
-      {
-        id: "academia",
-        title: "Academia Afiliado",
-        desc: "Ruta de 7 días, guiones y material listo para promocionar.",
-        requiredPlan: "afiliado"
-      }
+    const modules = [
+      { id: "sanes", tag: "Finanzas", title: "Gestor de Sanes", desc: "Controla grupos de ahorro, cuotas y cupos.", req: "todo_incluido" },
+      { id: "publicar", tag: "Marketplace", title: "Publicar Producto", desc: "Sube tus artículos para que aparezcan en el buscador.", req: "todo_incluido" },
+      { id: "calc", tag: "Precios", title: "Calculadora Bimoneda", desc: "Calcula márgenes y precios en USD y Bs.", req: "gratis" },
+      { id: "academia", tag: "Afiliados", title: "Academia Exprés", desc: "Guía rápida para promover y ganar comisiones.", req: "afiliado" }
     ];
 
-    const planRank = { gratis: 0, afiliado: 1, todo_incluido: 2 };
+    const rank = { gratis: 0, afiliado: 1, todo_incluido: 2 };
+    const allowed = (req) => rank[state.plan] >= rank[req];
 
-    function hasAccess(requiredPlan) {
-      return planRank[state.plan] >= planRank[requiredPlan];
-    }
-
-    function renderApps() {
-      const grid = document.getElementById("appsGrid");
-      grid.innerHTML = appsCatalog
-        .map((app) => {
-          const unlocked = hasAccess(app.requiredPlan);
+    function renderSuite() {
+      const grid = document.getElementById("suiteGrid");
+      grid.innerHTML = modules
+        .map((m) => {
+          const ok = allowed(m.req);
           return `
-            <div class="card ${unlocked ? "" : "locked"}">
+            <div class="card ${ok ? "" : "locked"}">
               <div>
-                <div class="badge-row" style="margin-bottom: 8px;">
-                  <span class="badge ${unlocked ? "green" : "warn"}">${unlocked ? "Disponible" : "Requiere " + app.requiredPlan.replace("_", " ")}</span>
+                <div class="badges" style="margin-bottom: 8px;">
+                  <span class="badge">${m.tag}</span>
+                  <span class="badge ${ok ? "emerald" : "amber"}">${ok ? "Activo" : "Plan " + m.req.replace("_", " ")}</span>
                 </div>
-                <h3 style="font-size: 1rem; margin-bottom: 4px;">${app.title}</h3>
-                <p class="muted">${app.desc}</p>
+                <h3 style="font-size: 1rem; margin-bottom: 4px;">${m.title}</h3>
+                <p class="muted">${m.desc}</p>
               </div>
-              <button class="${unlocked ? "btn-blue" : "btn-secondary"}" data-app="${app.id}">
-                ${unlocked ? "Abrir app" : "Ver plan requerido"}
+              <button class="${ok ? "btn-primary" : "btn-soft"}" data-mod="${m.id}">
+                ${ok ? "Abrir herramienta" : "Desbloquear"}
               </button>
             </div>
           `;
         })
         .join("");
 
-      grid.querySelectorAll("button[data-app]").forEach((btn) => {
-        btn.addEventListener("click", () => openApp(btn.dataset.app));
+      grid.querySelectorAll("button[data-mod]").forEach((btn) => {
+        btn.addEventListener("click", () => openModule(btn.dataset.mod));
       });
     }
 
-    function openApp(appId) {
-      const app = appsCatalog.find((a) => a.id === appId);
-      const panel = document.getElementById("toolWorkspace");
+    function openModule(id) {
+      const mod = modules.find((m) => m.id === id);
+      const box = document.getElementById("workspaceBox");
 
-      if (!hasAccess(app.requiredPlan)) {
-        panel.innerHTML = `
-          <h3>${app.title} — Acceso restringido</h3>
-          <p class="muted" style="margin: 8px 0 12px;">Este módulo requiere el plan <strong>${app.requiredPlan.replace("_", " ")}</strong>. Puedes cambiar el plan arriba para probarlo.</p>
-          <button class="btn-primary" id="quickUpgradeBtn">Activar Plan Todo Incluido (Prueba)</button>
+      if (!allowed(mod.req)) {
+        box.innerHTML = `
+          <h3>${mod.title}</h3>
+          <p class="muted" style="margin: 8px 0 12px;">Este módulo requiere el plan <strong>${mod.req.replace("_", " ")}</strong>.</p>
+          <button class="btn-emerald" id="unlockDemo">Activar Todo Incluido (Prueba)</button>
         `;
-        document.getElementById("quickUpgradeBtn").addEventListener("click", () => {
+        document.getElementById("unlockDemo").addEventListener("click", () => {
           state.plan = "todo_incluido";
-          syncAll();
-          openApp(appId);
-          showToast("Plan Todo Incluido activado en modo prueba");
+          persist();
+          renderAll();
+          openModule(id);
+          notify("Modo Todo Incluido activado");
         });
         return;
       }
 
-      if (appId === "calculadora") {
-        panel.innerHTML = `
+      if (id === "calc") {
+        box.innerHTML = `
           <h3>Calculadora Bimoneda</h3>
-          <p class="muted">Calcula precio de venta y equivalente en Bolívares.</p>
           <div class="form-grid">
-            <div>
-              <label class="muted">Costo base ($)</label>
-              <input type="number" id="calcCost" value="10" min="0" step="0.5" />
-            </div>
-            <div>
-              <label class="muted">Margen deseado (%)</label>
-              <input type="number" id="calcMargin" value="35" min="0" step="1" />
-            </div>
+            <div><label class="muted">Costo ($)</label><input type="number" id="cCost" value="12" step="0.5" /></div>
+            <div><label class="muted">Margen (%)</label><input type="number" id="cMarg" value="30" step="1" /></div>
           </div>
-          <div style="margin-top: 12px;" id="calcResult"></div>
+          <p id="cOut" style="margin-top: 12px; font-weight: 700;"></p>
         `;
-        const updateCalc = () => {
-          const cost = Number(document.getElementById("calcCost").value || 0);
-          const margin = Number(document.getElementById("calcMargin").value || 0);
-          const saleUsd = cost * (1 + margin / 100);
-          document.getElementById("calcResult").innerHTML = `
-            <p><strong>Precio sugerido:</strong> $${saleUsd.toFixed(2)} — <strong>${formatBs(saleUsd)} Bs</strong></p>
-          `;
+        const calc = () => {
+          const v = Number(document.getElementById("cCost").value || 0) * (1 + Number(document.getElementById("cMarg").value || 0) / 100);
+          document.getElementById("cOut").textContent = `Precio final: $${v.toFixed(2)} (${toBs(v)} Bs)`;
         };
-        document.getElementById("calcCost").addEventListener("input", updateCalc);
-        document.getElementById("calcMargin").addEventListener("input", updateCalc);
-        updateCalc();
-      }
-
-      if (appId === "catalogo") {
-        panel.innerHTML = `
-          <h3>Publicar en el Buscador de la Comunidad</h3>
+        document.getElementById("cCost").addEventListener("input", calc);
+        document.getElementById("cMarg").addEventListener("input", calc);
+        calc();
+      } else if (id === "publicar") {
+        box.innerHTML = `
+          <h3>Publicar en el Buscador</h3>
           <div class="form-grid">
-            <input type="text" id="newProdTitle" placeholder="Título (ej. Zapatos Nike)" />
-            <input type="text" id="newProdKeywords" placeholder="Palabras clave (ej. zapatos, nike, deporte)" />
-            <input type="number" id="newProdPrice" placeholder="Precio en USD (ej. 35)" />
-            <select id="newProdCat">
-              <option value="Calzado y Ropa">Calzado y Ropa</option>
-              <option value="Finanzas y Sanes">Finanzas y Sanes</option>
-              <option value="Hogar y Otros">Hogar y Otros</option>
+            <input type="text" id="pTitle" placeholder="Producto o servicio" />
+            <input type="text" id="pTags" placeholder="Etiquetas separadas por coma" />
+            <input type="number" id="pPrice" placeholder="Precio USD" />
+            <select id="pCat">
+              <option>Calzado y Moda</option>
+              <option>Sanes y Ahorro</option>
+              <option>Hogar y Servicios</option>
             </select>
           </div>
-          <button class="btn-primary" id="addProdBtn" style="margin-top: 10px;">Publicar en Explorar</button>
+          <button class="btn-primary" id="pSave" style="margin-top: 12px;">Publicar ahora</button>
         `;
-        document.getElementById("addProdBtn").addEventListener("click", () => {
-          const title = document.getElementById("newProdTitle").value.trim();
-          const kwRaw = document.getElementById("newProdKeywords").value.trim().toLowerCase();
-          const priceUsd = Number(document.getElementById("newProdPrice").value || 0);
-          const category = document.getElementById("newProdCat").value;
-
-          if (!title || priceUsd <= 0) {
-            showToast("Completa título y precio válido");
-            return;
-          }
-
-          state.products.unshift({
-            id: "p_" + Date.now(),
+        document.getElementById("pSave").addEventListener("click", () => {
+          const title = document.getElementById("pTitle").value.trim();
+          const priceUsd = Number(document.getElementById("pPrice").value || 0);
+          if (!title || priceUsd <= 0) return notify("Indica título y precio");
+          const tags = document.getElementById("pTags").value.toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
+          state.items.unshift({
+            id: String(Date.now()),
             title,
-            store: state.profile.name,
-            city: state.profile.city,
-            category,
+            store: state.account.name,
+            city: state.account.city,
+            category: document.getElementById("pCat").value,
             priceUsd,
-            whatsapp: state.profile.whatsapp,
+            whatsapp: state.account.whatsapp,
             verified: true,
-            featured: false,
-            keywords: kwRaw ? kwRaw.split(",").map((s) => s.trim()) : title.toLowerCase().split(" ")
+            tags
           });
-
-          saveState();
-          renderProducts();
-          showToast("Publicado en el buscador");
+          persist();
+          renderCatalog();
+          notify("Publicado en Explorar");
         });
-      }
-
-      if (appId === "sanes") {
-        panel.innerHTML = `
+      } else if (id === "sanes") {
+        box.innerHTML = `
           <h3>Gestor de Sanes</h3>
           <div class="form-grid">
-            <input type="text" id="sanName" placeholder="Nombre del san" />
-            <input type="number" id="sanQuota" placeholder="Cuota en USD" />
-            <input type="number" id="sanMembers" placeholder="Participantes" />
+            <input type="text" id="sTitle" placeholder="Nombre del grupo" />
+            <input type="number" id="sQuota" placeholder="Cuota USD" />
+            <input type="number" id="sSpots" placeholder="Cupos" />
           </div>
-          <button class="btn-primary" id="addSanBtn" style="margin-top: 10px;">Crear grupo de san</button>
-          <div style="margin-top: 14px;" id="sanList">
-            ${state.sanes.map((s) => `<p class="muted">• <strong>${s.name}</strong> — $${s.quotaUsd}/turno (${s.members} cupos)</p>`).join("")}
+          <button class="btn-primary" id="sAdd" style="margin-top: 12px;">Crear san</button>
+          <div style="margin-top: 12px;">
+            ${state.sanes.map((s) => `<p class="muted">• <strong>${s.title}</strong> — $${s.quota}/turno (${s.spots} cupos)</p>`).join("")}
           </div>
         `;
-        document.getElementById("addSanBtn").addEventListener("click", () => {
-          const name = document.getElementById("sanName").value.trim();
-          const quotaUsd = Number(document.getElementById("sanQuota").value || 0);
-          const members = Number(document.getElementById("sanMembers").value || 0);
-          if (!name || quotaUsd <= 0 || members <= 0) return;
-          state.sanes.push({ name, quotaUsd, members });
-          saveState();
-          openApp("sanes");
-          showToast("Grupo de san guardado");
+        document.getElementById("sAdd").addEventListener("click", () => {
+          const title = document.getElementById("sTitle").value.trim();
+          const quota = Number(document.getElementById("sQuota").value || 0);
+          const spots = Number(document.getElementById("sSpots").value || 0);
+          if (!title || quota <= 0 || spots <= 0) return;
+          state.sanes.push({ title, quota, spots });
+          persist();
+          openModule("sanes");
+          notify("San agregado");
         });
-      }
-
-      if (appId === "academia") {
-        panel.innerHTML = `
-          <h3>Academia Afiliado Express — Ruta de 7 Días</h3>
-          <p class="muted" style="margin-top: 6px;">1. Configura tu enlace en la pestaña Ganar. 2. Publica 1 estado o video corto diario mostrando cómo funciona el buscador y las herramientas. 3. Responde dudas por WhatsApp con claridad y haz seguimiento.</p>
+      } else {
+        box.innerHTML = `
+          <h3>Academia Exprés</h3>
+          <p class="muted" style="margin-top: 6px;">Comparte tu enlace de afiliado en WhatsApp y redes mostrando cómo funciona el buscador de productos y la suite de herramientas.</p>
         `;
       }
     }
 
-    // 5. VISTA 3: AFILIADOS Y COMISIONES
     function renderAffiliates() {
-      const ratePct = state.plan === "todo_incluido" ? 70 : state.plan === "afiliado" ? 60 : 0;
-      const vipGain = (20 * ratePct) / 100;
-      const baseUrl = window.location.origin + window.location.pathname;
-      const refLink = `${baseUrl}?ref=${encodeURIComponent(state.profile.code || "MIENLACE")}`;
-
-      document.getElementById("commissionRateText").textContent = `${ratePct}%`;
-      document.getElementById("referredByText").textContent = state.referredBy || "Directo";
-      document.getElementById("estimatedVipGain").textContent = `$${vipGain.toFixed(2)}`;
-      document.getElementById("referralLinkInput").value = refLink;
-      document.getElementById("promoScript").value =
-        `¿Buscas herramientas para tu negocio o quieres ganar comisiones recomendando una plataforma completa? Mira ${state.profile.name} aquí: ${refLink}`;
+      const pct = state.plan === "todo_incluido" ? 70 : state.plan === "afiliado" ? 60 : 0;
+      const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(state.account.code)}`;
+      document.getElementById("kpiComm").textContent = `${pct}%`;
+      document.getElementById("kpiRefBy").textContent = state.referredBy || "Directo";
+      document.getElementById("kpiVip").textContent = `$${((20 * pct) / 100).toFixed(2)}`;
+      document.getElementById("refUrlInput").value = link;
+      document.getElementById("shareText").value = `Únete a ${state.account.name} para encontrar productos, gestionar sanes y ganar comisiones: ${link}`;
     }
 
-    document.getElementById("copyRefBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("referralLinkInput").value);
-      showToast("Enlace de afiliado copiado");
+    document.getElementById("copyUrlBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("refUrlInput").value);
+      notify("Enlace copiado");
     });
 
-    document.getElementById("copyScriptBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("promoScript").value);
-      showToast("Guión promocional copiado");
+    document.getElementById("copyMsgBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText(document.getElementById("shareText").value);
+      notify("Mensaje copiado");
     });
 
-    // 6. VISTA 4: CUENTA Y CONFIGURACIÓN
-    function renderProfile() {
-      document.getElementById("planSelector").value = state.plan;
-      document.getElementById("headerRate").textContent = `Tasa: ${Number(state.rate).toFixed(2)} Bs/$`;
-      document.getElementById("profileName").value = state.profile.name;
-      document.getElementById("profileCode").value = state.profile.code;
-      document.getElementById("profileCity").value = state.profile.city;
-      document.getElementById("profileRate").value = state.rate;
+    function renderAccount() {
+      document.getElementById("planSelect").value = state.plan;
+      document.getElementById("ratePill").textContent = `Tasa: ${Number(state.rate).toFixed(2)} Bs/$`;
+      document.getElementById("accName").value = state.account.name;
+      document.getElementById("accCode").value = state.account.code;
+      document.getElementById("accCity").value = state.account.city;
+      document.getElementById("accRate").value = state.rate;
     }
 
-    document.getElementById("planSelector").addEventListener("change", (e) => {
+    document.getElementById("planSelect").addEventListener("change", (e) => {
       state.plan = e.target.value;
-      saveState();
-      syncAll();
-      showToast(`Plan cambiado a ${state.plan.replace("_", " ")}`);
+      persist();
+      renderAll();
+      notify("Plan actualizado");
     });
 
-    document.getElementById("saveProfileBtn").addEventListener("click", () => {
-      state.profile.name = document.getElementById("profileName").value.trim() || "Emprendedor Local";
-      state.profile.code = (document.getElementById("profileCode").value.trim() || "MIENLACE").toUpperCase();
-      state.profile.city = document.getElementById("profileCity").value.trim() || "Venezuela";
-      const nextRate = Number(document.getElementById("profileRate").value);
-      if (nextRate > 0) state.rate = nextRate;
-      saveState();
-      syncAll();
-      showToast("Perfil y tasa guardados");
+    document.getElementById("saveAccBtn").addEventListener("click", () => {
+      state.account.name = document.getElementById("accName").value.trim() || "Tienda Comunidad";
+      state.account.code = (document.getElementById("accCode").value.trim() || "MIRED26").toUpperCase();
+      state.account.city = document.getElementById("accCity").value.trim() || "Venezuela";
+      const r = Number(document.getElementById("accRate").value);
+      if (r > 0) state.rate = r;
+      persist();
+      renderAll();
+      notify("Configuración guardada");
     });
 
-    function syncAll() {
-      renderProfile();
+    function renderAll() {
+      renderAccount();
       renderCategories();
-      renderProducts();
-      renderApps();
+      renderCatalog();
+      renderSuite();
       renderAffiliates();
     }
 
-    syncAll();
-    saveState();
+    renderAll();
+    persist();
   </script>
 </body>
 </html>

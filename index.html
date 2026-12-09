@@ -3,178 +3,307 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EstudioEmprende — Ecosistema Comunitario</title>
+  <title>Esmeralda — Comunidad, Afiliados y Gestión</title>
   <style>
     :root {
-      --bg: #f6f7fb;
-      --surface: #ffffff;
-      --surface-soft: #eef1f7;
-      --ink: #0f172a;
-      --muted: #5b6578;
-      --line: #e2e7f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --emerald: #059669;
-      --emerald-bg: #ecfdf5;
-      --amber: #b45309;
-      --amber-bg: #fffbeb;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
-      --shadow-hover: 0 14px 30px rgba(37, 99, 235, 0.10);
+      --bg: #05070a;
+      --surface: rgba(12, 18, 24, 0.92);
+      --surface-2: rgba(20, 28, 38, 0.96);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --purple: #9333ea;
+      --purple-bright: #c084fc;
+      --gold: #d4af37;
+      --gold-light: #f3d27a;
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --ink: #f8fafc;
+      --muted: #b0bec5;
+      --line: rgba(192, 132, 252, 0.28);
+      --line-gold: rgba(212, 175, 55, 0.34);
+      --radius: 18px;
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.68);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 18% 22%, rgba(16, 185, 129, 0.38), transparent 42%),
+        radial-gradient(circle at 82% 28%, rgba(147, 51, 234, 0.38), transparent 44%),
+        radial-gradient(circle at 50% 78%, rgba(52, 211, 153, 0.18), transparent 48%),
+        linear-gradient(135deg, #040608 0%, #072b21 28%, #1d0c33 72%, #040608 100%);
       color: var(--ink);
-      padding-bottom: 86px;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      padding-bottom: 56px;
+      line-height: 1.58;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    /* Barra superior limpia tipo Behance / Sketch */
-    .topbar {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      box-shadow: inset 0 0 110px 36px rgba(3, 4, 7, 0.92);
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .esmeralda-cursive {
+      font-family: "Brush Script MT", "Segoe Script", Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 5, 8, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .backdrop.hidden {
+      display: none;
+    }
+
+    .modal-card {
+      position: relative;
+      max-width: 520px;
+      width: 100%;
+      background: linear-gradient(155deg, rgba(16, 48, 38, 0.97) 0%, rgba(28, 14, 48, 0.97) 100%);
+      border: 1px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin: auto;
+    }
+
+    .x-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--gold-light);
+      border: 1px solid var(--line-gold);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bar-track {
+      height: 4px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald-bright), var(--purple-bright), var(--gold));
+      transition: width 1s linear;
+    }
+
+    header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.92);
+      z-index: 50;
+      background: rgba(6, 9, 14, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 20px;
+      padding: 13px 20px;
     }
 
-    .topbar-inner {
-      max-width: 1240px;
+    .header-inner {
+      max-width: 1180px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .logo {
+    .brand-hit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-title {
+      font-size: 1.78rem;
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ffffff, var(--emerald-bright), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--gold-light);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      letter-spacing: -0.02em;
     }
 
-    .logo-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), #06b6d4);
+    .bell-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-gold);
+      color: var(--gold-light);
+      font-size: 1.2rem;
+      display: none;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .bell-btn.visible {
+      display: grid;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
       display: grid;
       place-items: center;
-      color: #fff;
-      font-size: 0.9rem;
-      font-weight: 800;
     }
 
-    .top-search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 500px;
-      position: relative;
-    }
-
-    .top-search input {
-      width: 100%;
-      background: var(--surface-soft);
-      border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 0.92rem;
-      color: var(--ink);
-      transition: all 0.18s ease;
-    }
-
-    .top-search input:focus {
-      outline: none;
-      background: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .rate-tag {
-      background: var(--surface-soft);
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-2);
       border: 1px solid var(--line);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--muted);
+      color: var(--purple-bright);
+      font-size: 1.3rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
     }
 
-    select, input:not(.top-search input), textarea {
-      width: 100%;
+    .drawer {
+      position: fixed;
+      top: 72px;
+      right: 20px;
+      z-index: 75;
+      width: 315px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.92rem;
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-stage-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      padding: 8px 12px 3px;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
       color: var(--ink);
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    button {
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
       border: none;
-      border-radius: var(--radius-md);
-      padding: 10px 15px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.16s ease;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .drawer-btn:hover {
+      background: var(--surface-2);
+      color: var(--emerald-bright);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-hover);
+    .sep {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 5px 8px;
     }
 
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--ink);
+    .notif-popover {
+      position: fixed;
+      top: 72px;
+      right: 72px;
+      z-index: 76;
+      width: 340px;
+      max-width: calc(100vw - 32px);
+      max-height: 430px;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: none;
     }
 
-    .btn-soft:hover {
-      background: #e2e7f0;
+    .notif-popover.open {
+      display: block;
     }
 
-    .btn-emerald {
-      background: var(--emerald);
-      color: #fff;
-    }
-
-    /* Contenedor */
-    .container {
-      max-width: 1240px;
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
       margin: 0 auto;
-      padding: 24px 20px;
+      padding: 26px 20px;
     }
 
     .view {
@@ -185,24 +314,142 @@
       display: block;
     }
 
-    .hero-strip {
-      background: var(--surface);
+    .hero-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(12, 18, 24, 0.92) 50%, rgba(147, 51, 234, 0.26) 100%);
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-      margin-bottom: 18px;
+      border-radius: 22px;
+      padding: 32px 26px;
       box-shadow: var(--shadow);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
+      margin-bottom: 24px;
     }
 
-    .hero-strip h1 {
-      font-size: 1.45rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
+    .hero-box h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+      margin-top: 10px;
+      max-width: 820px;
+    }
+
+    .hero-box p {
+      color: #e2e8f0;
+      margin-top: 10px;
+      max-width: 860px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-em {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+
+    .pill-pur {
+      background: rgba(147, 51, 234, 0.2);
+      color: var(--purple-bright);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+    }
+
+    .pill-gold {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.38);
+    }
+
+    .pill-danger {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .alert-lock {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.48);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .company-banner {
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(16, 185, 129, 0.16));
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .slide-box {
+      border-radius: 16px;
+      padding: 22px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(20, 28, 38, 0.95) 55%, rgba(147, 51, 234, 0.18) 100%);
+      border: 1px solid var(--line);
+      margin-top: 14px;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 1px solid var(--purple-bright);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dot.active {
+      background: var(--emerald-bright);
+      transform: scale(1.15);
+    }
+
+    .sec-title {
+      font-size: 1.35rem;
+      margin: 26px 0 14px;
+      color: var(--gold-light);
     }
 
     .muted {
@@ -210,689 +457,2975 @@
       font-size: 0.9rem;
     }
 
-    /* Filtros tipo Behance / Pinterest */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 20px;
+    ul.list-clean, ol.list-clean {
+      padding-left: 18px;
+      color: #dbe6ec;
+      font-size: 0.9rem;
     }
 
-    .filter-pill {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      color: var(--muted);
-      padding: 8px 15px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    .filter-pill.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Cuadrícula limpia de tarjetas */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: #cbd5e1;
-    }
-
-    .card.locked {
-      opacity: 0.76;
-    }
-
-    .cover-box {
-      height: 112px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-      border: 1px solid var(--line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px;
-    }
-
-    .cover-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-    }
-
-    .badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.74rem;
-      font-weight: 600;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      color: var(--muted);
-    }
-
-    .badge.emerald {
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-
-    .badge.amber {
-      background: var(--amber-bg);
-      color: var(--amber);
-    }
-
-    .price-line {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .price-sub {
-      font-size: 0.84rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .workspace {
-      margin-top: 22px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow);
+    ul.list-clean li, ol.list-clean li {
+      margin-bottom: 6px;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.92rem;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--emerald-bright);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-bright);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.08);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #fff;
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, var(--purple), #6b21a8);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #070a0d;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 18px;
     }
 
-    .kpi {
+    .admin-tab-btn {
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .kpi-value {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin-top: 6px;
-    }
-
-    /* Navegación inferior */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 8px 6px;
-    }
-
-    .nav-item {
-      background: transparent;
       color: var(--muted);
-      padding: 6px 4px;
-      font-size: 0.8rem;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
       font-weight: 700;
     }
 
-    .nav-item.active {
-      color: var(--primary);
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, var(--emerald), #047857);
+      color: #fff;
+      border-color: var(--emerald-bright);
+    }
+
+    .admin-panel {
+      display: none;
+    }
+
+    .admin-panel.active {
+      display: block;
+    }
+
+    .receipt-thumb {
+      max-width: 150px;
+      max-height: 100px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      object-fit: cover;
+      display: block;
+    }
+
+    .catalog-cover {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(147, 51, 234, 0.28));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .msg-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    th {
+      color: var(--purple-bright);
+      font-size: 0.75rem;
+      text-transform: uppercase;
     }
 
     .toast {
       position: fixed;
-      top: 74px;
+      top: 78px;
       right: 20px;
-      z-index: 40;
-      background: var(--ink);
-      color: #fff;
+      z-index: 95;
+      background: linear-gradient(135deg, var(--emerald-bright), var(--purple-bright));
+      color: #070a0d;
+      font-weight: 800;
       padding: 10px 16px;
-      border-radius: var(--radius-md);
+      border-radius: 12px;
       font-size: 0.86rem;
-      font-weight: 600;
       display: none;
       box-shadow: var(--shadow);
+    }
+
+    .focus-card {
+      background: var(--surface-2);
+      border: 1px solid var(--line-gold);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .focus-timer {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--emerald-bright);
+      margin: 10px 0;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo">
-        <span class="logo-mark">E</span>
-        <span>EstudioEmprende</span>
+  <!-- BIENVENIDA CON X Y BARRA TEMPORAL -->
+  <div class="backdrop" id="welcomeBackdrop" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="modal-card">
+      <button class="x-btn" id="closeWelcomeX" aria-label="Cerrar">✕</button>
+      <span class="pill pill-gold esmeralda-cursive" style="font-size: 0.95rem; text-transform: none;">Esmeralda</span>
+      <h2 id="welcomeTitle" style="margin-top: 10px; font-size: 1.42rem;">Bienvenido a <span class="esmeralda-cursive">Esmeralda</span></h2>
+      <p class="muted" style="margin-top: 8px;">
+        Aprendizaje desde casa, redes sociales con propósito, acompañamiento cercano y crecimiento en comunidad.
+      </p>
+      <div class="bar-track">
+        <div class="bar-fill" id="welcomeBarFill"></div>
+      </div>
+      <p class="muted" id="welcomeStatusText" style="font-size: 0.78rem; margin-top: 8px;">Puedes cerrarlo en cualquier momento con la X.</p>
+    </div>
+  </div>
+
+  <!-- CLAVE DE PANEL PRIVADO (DOBLE CLIC EN TÍTULO ESMERALDA) -->
+  <div class="backdrop hidden" id="adminAuthBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="x-btn" id="closeAdminAuthX" aria-label="Cerrar">✕</button>
+      <span class="pill pill-pur">Acceso Reservado</span>
+      <h2 style="margin-top: 10px; font-size: 1.35rem;">Panel Privado de Administración</h2>
+      <p class="muted" style="margin-top: 6px;">Ingresa tu clave de administración para gestionar empresa, conexiones, códigos, comprobantes, contabilidad, pagos, notificaciones y catálogo.</p>
+      <div style="margin-top: 14px;">
+        <label class="muted">Contraseña</label>
+        <input type="password" id="adminSecretInput" placeholder="Clave de administración..." style="margin-top: 6px;" />
+      </div>
+      <div style="margin-top: 14px;">
+        <button class="btn-gold" id="enterAdminBtn">Entrar al Panel Privado</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE VISTA PREVIA DE CATÁLOGO -->
+  <div class="backdrop hidden" id="catalogPreviewBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 600px;">
+      <button class="x-btn" id="closeCatalogPreviewX" aria-label="Cerrar">✕</button>
+      <span class="pill pill-em" id="previewCategoryBadge">Vista Previa del Recurso</span>
+      <h2 id="previewTitle" style="margin-top: 10px; font-size: 1.38rem;"></h2>
+      <div id="previewMediaContainer" style="margin-top: 14px;"></div>
+      <p id="previewDesc" class="muted" style="margin-top: 12px; color: #e2e8f0;"></p>
+      <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <a id="previewOpenLink" href="#" target="_blank" rel="noopener" style="text-decoration: none;">
+          <button class="btn-emerald" type="button">Abrir / Descargar Recurso</button>
+        </a>
+        <button class="btn-dark" type="button" id="closeCatalogPreviewBtn">Cerrar vista previa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO -->
+  <header>
+    <div class="header-inner">
+      <div class="brand-hit" id="brandDoubleClick" title="Esmeralda">
+        <svg width="46" height="46" viewBox="0 0 64 64" fill="none" aria-label="Logo Esmeralda">
+          <defs>
+            <linearGradient id="ringGold" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f3d27a" />
+              <stop offset="50%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#9333ea" />
+            </linearGradient>
+            <linearGradient id="facetTop" x1="20" y1="12" x2="44" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6ee7b7" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+            <linearGradient id="facetLeft" x1="14" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#059669" />
+              <stop offset="100%" stop-color="#064e3b" />
+            </linearGradient>
+            <linearGradient id="facetRight" x1="32" y1="24" x2="50" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#7e22ce" />
+            </linearGradient>
+            <linearGradient id="facetCenter" x1="24" y1="22" x2="40" y2="44" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d1fae5" />
+              <stop offset="55%" stop-color="#10b981" />
+              <stop offset="100%" stop-color="#047857" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#070b11" stroke="url(#ringGold)" stroke-width="2" />
+          <circle cx="32" cy="32" r="24" stroke="rgba(212,175,55,0.28)" stroke-width="1" stroke-dasharray="3 3" />
+          <polygon points="23,13 41,13 50,24 32,52 14,24" fill="url(#facetLeft)" stroke="#f3d27a" stroke-width="1.2" />
+          <polygon points="23,13 41,13 38,23 26,23" fill="url(#facetTop)" />
+          <polygon points="41,13 50,24 38,23" fill="#34d399" />
+          <polygon points="23,13 26,23 14,24" fill="#047857" />
+          <polygon points="26,23 38,23 32,45" fill="url(#facetCenter)" />
+          <polygon points="38,23 50,24 32,52 32,45" fill="url(#facetRight)" />
+          <polygon points="14,24 26,23 32,45 32,52" fill="#065f46" />
+          <path d="M47 13L48.4 16.6L52 18L48.4 19.4L47 23L45.6 19.4L42 18L45.6 16.6L47 13Z" fill="#f3d27a" />
+        </svg>
+        <div>
+          <span class="brand-title esmeralda-cursive">Esmeralda</span>
+          <span class="brand-sub">Comunidad · Afiliados · Visión</span>
+        </div>
       </div>
 
-      <div class="top-search">
-        <input type="search" id="searchInput" placeholder="Buscar productos, marcas o sanes (ej. Adidas, zapatos)..." />
-      </div>
-
-      <div class="top-actions">
-        <span class="rate-tag" id="ratePill">Tasa: 50.00 Bs/$</span>
-        <select id="planSelect" style="width: auto; padding: 7px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 600;">
-          <option value="gratis">Plan: Gratis</option>
-          <option value="afiliado">Plan: Afiliado ($10)</option>
-          <option value="todo_incluido">Plan: Todo Incluido ($20)</option>
-        </select>
+      <div class="header-actions">
+        <button class="bell-btn" id="notifBellBtn" aria-label="Notificaciones">
+          🔔
+          <span class="bell-badge" id="notifBadgeCount">0</span>
+        </button>
+        <button class="menu-btn" id="menuHamburgerBtn" aria-label="Menú" aria-expanded="false">☰</button>
       </div>
     </div>
   </header>
 
+  <!-- POPOVER DE NOTIFICACIONES DEL AFILIADO -->
+  <div class="notif-popover" id="notifPopover">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+      <strong style="color: var(--gold-light);">Notificaciones de la Empresa</strong>
+      <button class="btn-dark" id="markNotifsReadBtn" style="padding: 4px 8px; font-size: 0.72rem;">Marcar leídas</button>
+    </div>
+    <div id="notifListContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+  </div>
+
+  <!-- MENÚ DESPLEGABLE EN VARIAS ETAPAS -->
+  <nav class="drawer" id="menuDrawer" aria-label="Menú">
+    <div class="drawer-stage-label">Etapa 1 · Comunidad e Inicio</div>
+    <button class="drawer-btn" data-go="view-inicio">Inicio, Quiénes Somos y Visión</button>
+    <button class="drawer-btn" data-go="view-comunidad">Muro de Integrantes</button>
+    <button class="drawer-btn" data-go="view-faq">Preguntas frecuentes</button>
+    <button class="drawer-btn" data-go="view-politicas">Políticas y condiciones</button>
+    <button class="drawer-btn" data-go="view-comprobante">Subir comprobante de afiliación</button>
+
+    <div id="memberStageMenu" style="display: none;">
+      <div class="sep"></div>
+      <div class="drawer-stage-label">Etapa 2 · Mi Espacio y Red</div>
+      <button class="drawer-btn" data-go="view-panel-usuario" style="color: var(--emerald-bright);">Mi Panel Privado y Pagos</button>
+      <button class="drawer-btn" data-go="view-mi-comunidad" id="drawerMyCommunityLabel" style="color: var(--gold-light);">Mi Comunidad (Registrar Red)</button>
+
+      <div class="sep"></div>
+      <div class="drawer-stage-label">Etapa 3 · Catálogo y Academia</div>
+      <button class="drawer-btn" data-go="view-catalogo-emprender">Catálogo para Emprender</button>
+      <button class="drawer-btn" data-go="view-academia" data-academia-tab="ofertas">Ofertas y Promociones</button>
+      <button class="drawer-btn" data-go="view-academia" data-academia-tab="videos">Videos de Formación</button>
+      <button class="drawer-btn" data-go="view-academia" data-academia-tab="publicidad">Cómo Hacer Publicidad</button>
+      <button class="drawer-btn" data-go="view-academia" data-academia-tab="canva">Cómo Utilizar Canva</button>
+      <button class="drawer-btn" data-go="view-academia" data-academia-tab="redes">Uso de Redes Sociales</button>
+
+      <div class="sep"></div>
+      <div class="drawer-stage-label">Etapa 4 · Herramientas de Enfoque</div>
+      <button class="drawer-btn" data-go="view-enfoque">Zona de Enfoque y Productividad</button>
+    </div>
+
+    <div class="sep"></div>
+    <a id="headerWhatsappLink" href="https://wa.me/584120000000?text=Hola%2C%20quiero%20comunicarme%20con%20la%20administraci%C3%B3n%20de%20Esmeralda." target="_blank" rel="noopener" style="text-decoration: none;">
+      <button class="drawer-btn" type="button" style="color: var(--emerald-bright);">WhatsApp del Administrador</button>
+    </a>
+  </nav>
+
   <div class="toast" id="toast"></div>
 
-  <main class="container">
-    <!-- EXPLORAR -->
-    <section class="view active" id="view-explorar">
-      <div class="hero-strip">
+  <main>
+    <!-- 1. PRESENTACIÓN PRINCIPAL -->
+    <section class="view active" id="view-inicio">
+      <div class="hero-box">
+        <span class="pill pill-em">Quiénes Somos</span>
+        <h1>Acompañamiento, aprendizaje y oportunidades desde casa</h1>
+        <p>
+          <strong>Quiénes somos:</strong> En <strong class="esmeralda-cursive" style="font-size: 1.25rem; color: var(--emerald-bright);">Esmeralda</strong> nacemos de la propuesta de brindar a personas que no cuentan con un empleo estable o recursos un camino real y cercano desde la comodidad de su hogar. Sabemos que no basta con pagar un acceso: hace falta contar con herramientas prácticas y con alguien que te oriente paso a paso. Aquí aprendes cómo empezar, qué plataformas usar y cómo atraer personas desde <strong>TikTok, Instagram, Facebook y lives</strong>, apoyado por asesores con trayectoria dentro de la comunidad.
+        </p>
+        <p style="margin-top: 12px; color: var(--gold-light);">
+          <strong>Nuestra Visión:</strong> Traspasar fronteras con una red de aprendizaje y marketing de afiliados humana, transparente y en constante evolución, donde cada persona encuentre orientación real, herramientas claras y la confianza de crecer en comunidad.
+        </p>
+        <p class="muted" style="margin-top: 10px; font-size: 0.84rem;">
+          Contacto oficial de administración: <strong>esmeraldaafiliados@gmail.com</strong>
+        </p>
+      </div>
+
+      <h2 class="sec-title">Lo que hace distinto a <span class="esmeralda-cursive">Esmeralda</span></h2>
+      <div class="grid-3" style="margin-bottom: 24px;">
+        <div class="card">
+          <div>
+            <span class="pill pill-em">01 · Acompañamiento Real</span>
+            <h3 style="margin-top: 8px; font-size: 1.08rem;">No estás solo al empezar</h3>
+            <p class="muted" style="margin-top: 6px;">Cuentas con asesores con recorrido y espacios de comunicación para resolver dudas y avanzar con seguridad.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill pill-pur">02 · Redes con Propósito</span>
+            <h3 style="margin-top: 8px; font-size: 1.08rem;">Tráfico desde tu casa</h3>
+            <p class="muted" style="margin-top: 6px;">Enfoque práctico en TikTok, Instagram, Facebook y transmisiones en vivo para conectar con personas de forma natural.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="pill pill-gold">03 · Visión Sin Fronteras</span>
+            <h3 style="margin-top: 8px; font-size: 1.08rem;">Crecimiento paso a paso</h3>
+            <p class="muted" style="margin-top: 6px;">Una comunidad pensada para crecer de forma ordenada, premiando el esfuerzo y construyendo resultados sostenibles.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom: 24px;">
         <div>
-          <h1>Comunidad, tiendas y herramientas en un solo lugar</h1>
-          <p class="muted">Explora ofertas de emprendedores verificados o abre tu suite de trabajo.</p>
+          <span class="pill pill-pur">Avance de Guías · Dossier</span>
+          <h2 style="margin-top: 8px; font-size: 1.32rem;">Guías estructuradas con ejemplos</h2>
+          <p class="muted" style="margin-top: 4px;">Dossiers de 2 a 3 páginas con ejemplos prácticos y referencias de video.</p>
+          <div class="slide-box" id="carouselBox"></div>
         </div>
-        <button class="btn-primary" id="goAppsBtn">Abrir Suite de Apps</button>
-      </div>
-
-      <div class="filter-bar" id="categoryBar"></div>
-      <div class="grid" id="catalogGrid"></div>
-    </section>
-
-    <!-- SUITE ESTILO SPOTIFY -->
-    <section class="view" id="view-apps">
-      <div class="hero-strip">
-        <div>
-          <h1>Suite Todo Incluido</h1>
-          <p class="muted">Cambia entre tus herramientas según el plan activo de tu cuenta.</p>
+        <div class="carousel-nav">
+          <div class="dots" id="carouselDots"></div>
+          <div style="display: flex; gap: 10px;">
+            <button class="btn-dark" id="prevGuideBtn">Anterior</button>
+            <button class="btn-emerald" id="nextGuideBtn">Siguiente →</button>
+          </div>
         </div>
       </div>
 
-      <div class="grid" id="suiteGrid"></div>
-      <div class="workspace" id="workspaceBox">
-        <p class="muted">Elige una herramienta arriba para comenzar a usarla.</p>
-      </div>
-    </section>
+      <h2 class="sec-title">Membresías</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div>
+            <span class="pill pill-em">Membresía Estándar ($10)</span>
+            <h3 style="margin-top: 10px; font-size: 1.2rem;">Afiliado y Herramientas (70% Afiliado / 30% Empresa)</h3>
+            <p class="muted" style="margin-top: 8px;">
+              Acceso al espacio de aprendizaje, catálogo para emprender, muro de integrantes y registro de tu propia red. Cada venta estándar reparte <strong>70% para ti</strong> y <strong>30% administrativo</strong>.
+            </p>
+          </div>
+          <button class="btn-emerald" data-go="view-comprobante">Subir comprobante de afiliación</button>
+        </div>
 
-    <!-- AFILIADOS -->
-    <section class="view" id="view-ganar">
-      <div class="hero-strip">
-        <div>
-          <h1>Red de Afiliados</h1>
-          <p class="muted">Comparte tu enlace y gana comisiones por cada acceso activado.</p>
-        </div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="muted">Comisión activa</div>
-          <div class="kpi-value" id="kpiComm">0%</div>
-        </div>
-        <div class="kpi">
-          <div class="muted">Referido por</div>
-          <div class="kpi-value" id="kpiRefBy">Directo</div>
-        </div>
-        <div class="kpi">
-          <div class="muted">Ganancia por Pase VIP ($20)</div>
-          <div class="kpi-value" id="kpiVip">$0.00</div>
+        <div class="card">
+          <div>
+            <span class="pill pill-pur">Membresía Premium ($20)</span>
+            <h3 style="margin-top: 10px; font-size: 1.2rem;">Espacio Privado y Tienda Online (80% Afiliado / 20% Empresa)</h3>
+            <p class="muted" style="margin-top: 8px;">
+              Incluye tu panel privado completo, tienda online dentro de la plataforma y beneficio preferencial: quien adquiere <strong>Premium</strong> solo aporta el <strong>20% a la empresa</strong> (80% para el afiliado).
+            </p>
+          </div>
+          <button class="btn-purple" data-go="view-comprobante">Subir comprobante Premium</button>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
-        <div>
-          <h3>Tu enlace personal</h3>
-          <p class="muted" style="margin-top: 4px;">Envía este enlace a tiendas o emprendedores interesados.</p>
-        </div>
+      <!-- ACCESO DIRECTO PARA INTEGRANTES QUE YA TIENEN SU LINK O CÓDIGO -->
+      <div class="card" style="margin-top: 24px;">
+        <span class="pill pill-gold">Acceso para Integrantes Invitados</span>
+        <h3 style="margin-top: 8px; font-size: 1.22rem;">Activa o abre tu Panel Privado</h3>
+        <p class="muted" style="margin-top: 4px;">
+          Si tu asesor te envió tu enlace por WhatsApp o tu código de acceso, ingresa tu código, tu correo y crea o escribe tu contraseña para entrar directamente a tu panel.
+        </p>
         <div class="form-grid">
-          <input type="text" id="refUrlInput" readonly />
-          <button class="btn-primary" id="copyUrlBtn">Copiar enlace</button>
+          <div>
+            <label class="muted">Código de acceso</label>
+            <input type="text" id="secretTokenInput" placeholder="Ej. ACC-123456" />
+          </div>
+          <div>
+            <label class="muted">Correo electrónico</label>
+            <input type="email" id="secretEmailInput" placeholder="tucorreo@ejemplo.com" />
+          </div>
+          <div>
+            <label class="muted">Contraseña</label>
+            <input type="password" id="secretPassInput" placeholder="Crea o ingresa tu contraseña" />
+          </div>
         </div>
-      </div>
-
-      <div class="card">
-        <h3>Mensaje listo para compartir</h3>
-        <textarea id="shareText" rows="3" readonly></textarea>
-        <button class="btn-soft" id="copyMsgBtn">Copiar mensaje</button>
+        <div style="margin-top: 14px;">
+          <button class="btn-emerald" id="activateSecretAccessBtn">Entrar a mi Panel Privado</button>
+        </div>
       </div>
     </section>
 
-    <!-- CUENTA -->
-    <section class="view" id="view-cuenta">
-      <div class="hero-strip">
-        <div>
-          <h1>Configuración de Cuenta</h1>
-          <p class="muted">Actualiza tu nombre o tienda, código de afiliado, ciudad y tasa de cambio.</p>
+    <!-- 2. MURO DE COMUNICACIÓN ENTRE INTEGRANTES -->
+    <section class="view" id="view-comunidad">
+      <div class="card">
+        <span class="pill pill-em">Comunicación de la Comunidad</span>
+        <h2 style="margin-top: 8px; font-size: 1.4rem;">Muro de Integrantes de <span class="esmeralda-cursive">Esmeralda</span></h2>
+        <p class="muted" style="margin-top: 6px;">
+          Comparte avances, consejos de redes o mensajes de apoyo entre quienes forman parte de la comunidad.
+        </p>
+        <div class="form-grid">
+          <div>
+            <label class="muted">Tu nombre o código de afiliado</label>
+            <input type="text" id="wallAuthorInput" placeholder="Ej. Integrante o código" />
+          </div>
+          <div>
+            <label class="muted">Mensaje para la comunidad</label>
+            <input type="text" id="wallMessageInput" placeholder="Comparte un avance, duda o saludo..." />
+          </div>
+        </div>
+        <div style="margin-top: 12px;">
+          <button class="btn-emerald" id="postWallBtn">Publicar en el muro</button>
+        </div>
+        <div id="wallFeedList" style="display: flex; flex-direction: column; gap: 10px; margin-top: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- 3. PREGUNTAS FRECUENTES -->
+    <section class="view" id="view-faq">
+      <div class="card">
+        <span class="pill pill-pur">Preguntas Frecuentes</span>
+        <h2 style="margin-top: 8px; font-size: 1.4rem;">Preguntas y Respuestas</h2>
+        <ol class="list-clean" style="margin-top: 12px;">
+          <li><strong>¿Cuál es el correo oficial de la empresa?</strong> Nuestro correo institucional es <strong>esmeraldaafiliados@gmail.com</strong>.</li>
+          <li><strong>¿Cómo se reparte cada venta según el plan?</strong> En Membresía Estándar ($10) el afiliado conserva el <strong>70%</strong> y aporta el <strong>30%</strong> administrativo. Quien adquiere <strong>Membresía Premium ($20)</strong> solo paga el <strong>20% a la empresa</strong> y conserva el <strong>80%</strong>.</li>
+          <li><strong>¿Cómo registro a mis propios afiliados?</strong> Desde tu panel privado ingresas a <em>Mi Comunidad</em>, completas los datos del nuevo integrante, verificas su correo y el sistema genera automáticamente su código de acceso y enlace de WhatsApp.</li>
+          <li><strong>¿Qué pasa si se acumulan 3 ventas sin reportar el porcentaje de la empresa?</strong> La cuenta se bloquea automáticamente hasta subir el comprobante administrativo o regularizar con administración.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. POLÍTICAS Y CONDICIONES + SEGURIDAD DE DATOS -->
+    <section class="view" id="view-politicas">
+      <div class="card">
+        <span class="pill pill-gold">Políticas, Condiciones y Protección de Datos</span>
+        <h2 style="margin-top: 8px; font-size: 1.4rem;">Condiciones Claras y Resguardo de Información</h2>
+        <ul class="list-clean" style="margin-top: 12px;">
+          <li><strong>Naturaleza del proyecto:</strong> <span class="esmeralda-cursive">Esmeralda</span> es una comunidad y espacio de aprendizaje, herramientas digitales y afiliación. No garantiza ingresos fijos ni resultados automáticos, ya que dependen de la constancia, práctica y uso responsable de cada integrante.</li>
+          <li><strong>Verificación y activación:</strong> Los comprobantes enviados son revisados por administración antes de emitir enlaces o activar accesos.</li>
+          <li><strong>Protección y respaldo de datos personales:</strong> Los datos recopilados (nombre, apellido, documento, teléfono, país y correo) se utilizan exclusivamente para identificar al afiliado, gestionar comisiones y validar accesos. Se implementan validaciones de entrada, control de sesiones, copias de respaldo exportables (JSON cifrable/local) y sincronización segura en nube privada.</li>
+          <li><strong>Contacto administrativo:</strong> Para soporte, verificación o solicitudes sobre datos personales, escribe a <strong>esmeraldaafiliados@gmail.com</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. SUBIR FOTO DE COMPROBANTE DE AFILIACIÓN -->
+    <section class="view" id="view-comprobante">
+      <div class="card">
+        <span class="pill pill-gold">Registro de Comprobante de Afiliación</span>
+        <h2 style="margin-top: 8px; font-size: 1.38rem;">Subir foto del comprobante, correo y código del asesor</h2>
+        <p class="muted" style="margin-top: 6px;">
+          Registra el código de asesor, el correo del nuevo afiliado, el tipo de plan y la foto del comprobante para verificación.
+        </p>
+        <div id="publicCompanyPaymentBox" class="company-banner"></div>
+        <div class="form-grid">
+          <div>
+            <label class="muted">Código de afiliado del asesor</label>
+            <input type="text" id="subAdvisorCode" placeholder="Ej. ESM-4829" />
+          </div>
+          <div>
+            <label class="muted">Correo electrónico del nuevo afiliado</label>
+            <input type="email" id="subNewEmail" placeholder="nuevo@correo.com" />
+          </div>
+          <div>
+            <label class="muted">Tipo de Membresía</label>
+            <select id="subPlanType">
+              <option value="estandar">Estándar ($10 · 70% Afiliado / 30% Empresa)</option>
+              <option value="premium">Premium ($20 · 80% Afiliado / 20% Empresa)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Foto del comprobante</label>
+            <input type="file" id="subReceiptFile" accept="image/*" />
+          </div>
+          <div>
+            <label class="muted">Nota / Referencia</label>
+            <input type="text" id="subReceiptRef" placeholder="Ej. REF-9240816" />
+          </div>
+        </div>
+        <label class="muted" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer;">
+          <input type="checkbox" id="acceptPoliciesCheckbox" />
+          <span>Acepto las Políticas, Condiciones y tratamiento de datos de Esmeralda (esmeraldaafiliados@gmail.com).</span>
+        </label>
+        <div style="margin-top: 14px;">
+          <button class="btn-emerald" id="submitReceiptBtn">Enviar comprobante y correo</button>
+        </div>
+        <div id="receiptFeedbackBox" style="margin-top: 14px;"></div>
+      </div>
+    </section>
+
+    <!-- 6. PANEL PRIVADO DEL AFILIADO (PAGOS 70/30 O 80/20 + CARTEL EMPRESA + COMPROBANTE ADMIN) -->
+    <section class="view" id="view-panel-usuario">
+      <div class="hero-box" style="padding: 22px 24px; margin-bottom: 18px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-em" id="memberPlanBadge">Panel Privado del Afiliado</span>
+            <h1 id="memberWelcomeHeading" style="font-size: 1.55rem; margin-top: 6px;">Bienvenido/a a tu Panel</h1>
+            <p class="muted" id="memberSubInfo" style="margin-top: 4px;"></p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button class="btn-gold" data-go="view-mi-comunidad">Ir a Mi Comunidad</button>
+            <button class="btn-dark" id="memberLogoutBtn">Cerrar sesión</button>
+          </div>
         </div>
       </div>
 
+      <!-- CARTEL CON DATOS DE LA EMPRESA DONDE DEBEN PAGAR -->
+      <div class="company-banner" id="memberCompanyCartel" style="margin-bottom: 20px;"></div>
+
+      <!-- SECCIÓN DE PAGOS A LA EMPRESA Y SUBIDA DE COMPROBANTE ADMINISTRATIVO -->
       <div class="card">
-        <div class="form-grid">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
           <div>
-            <label class="muted">Nombre o marca</label>
-            <input type="text" id="accName" />
+            <span class="pill pill-gold" id="memberSplitRulePill">Pagos a la Empresa</span>
+            <h2 style="margin-top: 8px; font-size: 1.32rem;">Control de ventas, aporte administrativo y comprobante de pago</h2>
           </div>
-          <div>
-            <label class="muted">Código de afiliado</label>
-            <input type="text" id="accCode" />
+          <span class="pill pill-em" id="memberStatusBadge">Cuenta Activa</span>
+        </div>
+
+        <div class="slide-box" style="margin-top: 10px;">
+          <p id="memberRuleExplanation" style="color: #f8fafc; font-size: 0.92rem;"></p>
+        </div>
+
+        <div id="memberLockBanner" style="display: none;" class="alert-lock">
+          <strong style="color: #fca5a5;">Cuenta bloqueada por pagos pendientes a la empresa.</strong>
+          <p class="muted" style="margin-top: 4px; color: #fecaca;">
+            Acumulaste 3 ventas pendientes sin reportar el porcentaje administrativo. Sube tu comprobante de pago a la empresa o contacta a <strong>esmeraldaafiliados@gmail.com</strong> para reactivar tu acceso.
+          </p>
+        </div>
+
+        <div class="grid-3" id="memberPaymentMetrics" style="margin-top: 14px;"></div>
+
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="msg-item">
+            <strong style="color: var(--emerald-bright);">1. Registrar venta generada</strong>
+            <p class="muted" style="margin-top: 4px; font-size: 0.82rem;">Calcula automáticamente tu ganancia y el porcentaje administrativo correspondiente.</p>
+            <div style="margin-top: 10px;">
+              <label class="muted">Monto de la venta ($)</label>
+              <input type="number" id="saleAmountInput" min="1" step="0.5" value="10" style="margin-top: 6px;" />
+            </div>
+            <div style="margin-top: 10px;">
+              <button class="btn-emerald" id="registerSaleBtn">Registrar venta</button>
+            </div>
           </div>
-          <div>
-            <label class="muted">Ciudad</label>
-            <input type="text" id="accCity" />
-          </div>
-          <div>
-            <label class="muted">Tasa de cambio (Bs/$)</label>
-            <input type="number" step="0.01" id="accRate" />
+
+          <div class="msg-item">
+            <strong style="color: var(--gold-light);">2. Subir comprobante de pago administrativo</strong>
+            <p class="muted" style="margin-top: 4px; font-size: 0.82rem;">Adjunta la captura o comprobante del pago realizado a los datos de la empresa.</p>
+            <div style="margin-top: 8px;">
+              <label class="muted">Monto pagado / Referencia</label>
+              <input type="text" id="payCompanyInput" placeholder="Ej. 3.00 - Ref 88412" style="margin-top: 4px;" />
+            </div>
+            <div style="margin-top: 8px;">
+              <label class="muted">Foto del comprobante administrativo</label>
+              <input type="file" id="adminPayReceiptFile" accept="image/*" style="margin-top: 4px;" />
+            </div>
+            <div style="margin-top: 10px;">
+              <button class="btn-gold" id="reportCompanyPaymentBtn">Enviar comprobante administrativo</button>
+            </div>
           </div>
         </div>
-        <button class="btn-primary" id="saveAccBtn">Guardar configuración</button>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Detalle / Referencia</th>
+                <th>Tu Ganancia</th>
+                <th>Aporte Empresa</th>
+                <th>Comprobante</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="memberPaymentHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. MI COMUNIDAD (REGISTRO DE RED DEL AFILIADO + GENERACIÓN AUTOMÁTICA DE CÓDIGO) -->
+    <section class="view" id="view-mi-comunidad">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-gold">Expansión y Reventa de Plataforma</span>
+            <h2 id="myCommunityHeading" style="margin-top: 8px; font-size: 1.42rem;">Comunidad del Afiliado</h2>
+            <p class="muted" style="margin-top: 4px;">
+              Registra a las personas de tu comunidad. Al guardar y verificar su correo, el sistema generará automáticamente su <strong>código de acceso</strong> para enviárselo por WhatsApp.
+            </p>
+          </div>
+          <button class="btn-dark" data-go="view-panel-usuario">← Volver a Mi Panel</button>
+        </div>
+
+        <div class="form-grid" style="margin-top: 16px;">
+          <div>
+            <label class="muted">Nombre</label>
+            <input type="text" id="newMemberFirstName" placeholder="Nombre del integrante" />
+          </div>
+          <div>
+            <label class="muted">Apellido</label>
+            <input type="text" id="newMemberLastName" placeholder="Apellido del integrante" />
+          </div>
+          <div>
+            <label class="muted">Cédula / Documento de Identidad</label>
+            <input type="text" id="newMemberIdDoc" placeholder="Ej. V-12345678 / DNI / Pasaporte" />
+          </div>
+          <div>
+            <label class="muted">Teléfono (con código de país)</label>
+            <input type="tel" id="newMemberPhone" placeholder="Ej. +58 412 0000000" />
+          </div>
+          <div>
+            <label class="muted">País</label>
+            <select id="newMemberCountry">
+              <option value="Venezuela">Venezuela</option>
+              <option value="Colombia">Colombia</option>
+              <option value="México">México</option>
+              <option value="Ecuador">Ecuador</option>
+              <option value="Perú">Perú</option>
+              <option value="Chile">Chile</option>
+              <option value="Argentina">Argentina</option>
+              <option value="España">España</option>
+              <option value="Estados Unidos">Estados Unidos</option>
+              <option value="Otro país">Otro país</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Plan del nuevo afiliado</label>
+            <select id="newMemberPlanSelect">
+              <option value="estandar">Estándar ($10 · 70/30)</option>
+              <option value="premium">Premium ($20 · 80/20)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted">Correo electrónico</label>
+            <input type="email" id="newMemberEmail" placeholder="integrante@correo.com" />
+          </div>
+          <div>
+            <label class="muted">Confirmar / Verificar correo electrónico</label>
+            <input type="email" id="newMemberEmailConfirm" placeholder="Repite el correo electrónico" />
+          </div>
+        </div>
+
+        <label class="muted" style="display: flex; align-items: center; gap: 8px; margin-top: 12px; cursor: pointer;">
+          <input type="checkbox" id="verifyEmailOwnershipCheck" checked />
+          <span>Confirmo que el correo electrónico fue verificado con el integrante para emitir su código de acceso.</span>
+        </label>
+
+        <div style="margin-top: 14px;">
+          <button class="btn-emerald" id="registerDownlineMemberBtn">Registrar Integrante y Generar Código de Acceso</button>
+        </div>
+
+        <div id="generatedInviteResultBox" style="margin-top: 16px;"></div>
+
+        <h3 class="sec-title" style="margin-top: 24px;">Integrantes registrados en tu comunidad</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre y Apellido</th>
+                <th>Documento</th>
+                <th>País / Teléfono</th>
+                <th>Correo Verificado</th>
+                <th>Plan</th>
+                <th>Código de Acceso</th>
+                <th>Compartir</th>
+              </tr>
+            </thead>
+            <tbody id="myCommunityTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CATÁLOGO PARA EMPRENDER (CON VISTA PREVIA) -->
+    <section class="view" id="view-catalogo-emprender">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-pur">Catálogo Oficial</span>
+            <h2 style="margin-top: 8px; font-size: 1.4rem;">Catálogo para Emprender</h2>
+            <p class="muted" style="margin-top: 4px;">Explora la vista previa de cada producto digital, guía o recurso cargado por administración.</p>
+          </div>
+          <button class="btn-dark" data-go="view-panel-usuario">← Volver a Mi Panel</button>
+        </div>
+        <div class="grid-3" id="registeredUserCatalogGrid" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+
+    <!-- 9. ACADEMIA Y RECURSOS (OFERTAS, VIDEOS, PUBLICIDAD, CANVA, REDES SOCIALES) -->
+    <section class="view" id="view-academia">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-em">Academia y Marketing</span>
+            <h2 style="margin-top: 8px; font-size: 1.4rem;">Centro de Formación para Emprender</h2>
+          </div>
+          <button class="btn-dark" data-go="view-panel-usuario">← Volver a Mi Panel</button>
+        </div>
+
+        <div class="admin-tabs" style="margin-top: 14px;">
+          <button class="admin-tab-btn active" data-acad="ofertas">Ofertas</button>
+          <button class="admin-tab-btn" data-acad="videos">Videos</button>
+          <button class="admin-tab-btn" data-acad="publicidad">Cómo hacer publicidad</button>
+          <button class="admin-tab-btn" data-acad="canva">Cómo utilizar Canva</button>
+          <button class="admin-tab-btn" data-acad="redes">Uso de redes sociales</button>
+        </div>
+
+        <div id="academiaContentBox" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- 10. ZONA DE ENFOQUE Y PRODUCTIVIDAD (LIVIANA) -->
+    <section class="view" id="view-enfoque">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-gold">Herramienta Ligera · Sin Consumo Extra de Datos</span>
+            <h2 style="margin-top: 8px; font-size: 1.4rem;">Bloques de Trabajo y Metas Diarias</h2>
+            <p class="muted" style="margin-top: 4px;">Organiza tus bloques de 25 minutos para publicar contenido, responder mensajes y registrar nuevos afiliados sin distraerte.</p>
+          </div>
+          <button class="btn-dark" data-go="view-panel-usuario">← Volver a Mi Panel</button>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div class="focus-card">
+            <span class="pill pill-em">Temporizador Pomodoro de Prospección</span>
+            <div class="focus-timer" id="pomodoroDisplay">25:00</div>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn-emerald" id="startPomodoroBtn">Iniciar 25 min</button>
+              <button class="btn-dark" id="resetPomodoroBtn">Reiniciar</button>
+            </div>
+          </div>
+
+          <div class="msg-item">
+            <strong style="color: var(--gold-light);">Checklist Diario del Afiliado</strong>
+            <ul class="list-clean" style="margin-top: 10px;">
+              <li>Subir 1 video corto o historia mostrando resultados o beneficios.</li>
+              <li>Responder mensajes interesados con el guion de atención humana.</li>
+              <li>Registrar en <em>Mi Comunidad</em> a los nuevos afiliados verificados.</li>
+              <li>Mantener al día el reporte administrativo en tu panel privado.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. PANEL PRIVADO DEL ADMINISTRADOR -->
+    <section class="view" id="view-admin">
+      <div class="hero-box" style="padding: 22px 24px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <div>
+            <span class="pill pill-gold">Panel Privado · Administración</span>
+            <h1 style="font-size: 1.55rem; margin-top: 6px;">Control Total de <span class="esmeralda-cursive">Esmeralda</span></h1>
+            <p class="muted" style="font-size: 0.84rem; margin-top: 4px;">Correo institucional: <strong>esmeraldaafiliados@gmail.com</strong></p>
+          </div>
+          <button class="btn-dark" id="lockAdminBtn">Bloquear Panel Privado</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs" role="tablist" aria-label="Secciones del Panel Privado">
+        <button class="admin-tab-btn active" data-atab="tab-empresa">Datos Empresa</button>
+        <button class="admin-tab-btn" data-atab="tab-conexiones">Conexiones y Respaldo</button>
+        <button class="admin-tab-btn" data-atab="tab-codigos">Códigos Acceso</button>
+        <button class="admin-tab-btn" data-atab="tab-comprobantes">Afiliados y Entrar Como</button>
+        <button class="admin-tab-btn" data-atab="tab-contabilidad">Contabilidad</button>
+        <button class="admin-tab-btn" data-atab="tab-pagos-admin">Pagos y Bloqueos</button>
+        <button class="admin-tab-btn" data-atab="tab-notificaciones">Notificaciones</button>
+        <button class="admin-tab-btn" data-atab="tab-catalogo">Catálogo y Academia</button>
+      </div>
+
+      <!-- PESTAÑA 1: DATOS DE LA EMPRESA -->
+      <div class="admin-panel active" id="tab-empresa">
+        <div class="card">
+          <span class="pill pill-gold">Datos de Pago de la Empresa</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Configura los datos donde los afiliados deben pagar</h3>
+          <p class="muted" style="margin-top: 4px;">
+            Esta información se muestra automáticamente en el cartel del panel de cada usuario y en el formulario de comprobantes.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label class="muted">Nombre de la Empresa</label>
+              <input type="text" id="compNameInput" placeholder="Esmeralda Afiliados" />
+            </div>
+            <div>
+              <label class="muted">Correo Oficial de la Empresa</label>
+              <input type="email" id="compEmailInput" placeholder="esmeraldaafiliados@gmail.com" />
+            </div>
+            <div>
+              <label class="muted">Titular / Cuenta Bancaria o Pago Móvil</label>
+              <input type="text" id="compBankInput" placeholder="Banco / Cédula o RIF / Teléfono Pago Móvil" />
+            </div>
+            <div>
+              <label class="muted">Zelle / Binance / USDT / PayPal</label>
+              <input type="text" id="compDigitalWalletInput" placeholder="Correo Zelle o ID Binance Pay" />
+            </div>
+            <div>
+              <label class="muted">WhatsApp Administrativo (solo números con código país)</label>
+              <input type="text" id="compWhatsappInput" placeholder="584120000000" />
+            </div>
+            <div>
+              <label class="muted">Nota / Instrucciones adicionales de pago</label>
+              <input type="text" id="compNoteInput" placeholder="Ej. Indicar tu código de afiliado en el concepto" />
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <button class="btn-gold" id="saveCompanyInfoBtn">Guardar datos de la empresa</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 2: CONEXIONES Y RESPALDO DE DATOS -->
+      <div class="admin-panel" id="tab-conexiones">
+        <div class="card">
+          <span class="pill pill-pur">GitHub, Nube y Seguridad de Datos</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Conexiones y respaldo de base de datos</h3>
+          <p class="muted" style="margin-top: 4px;">
+            Sincroniza con Firebase Realtime Database y descarga copias de respaldo en formato JSON para proteger los registros de tus afiliados.
+          </p>
+          <div class="form-grid">
+            <div>
+              <label class="muted">URL de GitHub / GitHub Pages</label>
+              <input type="text" id="connGithubUrl" placeholder="https://usuario.github.io/esmeralda/" />
+            </div>
+            <div>
+              <label class="muted">Firebase Realtime Database URL</label>
+              <input type="text" id="connFirebaseKey" placeholder="https://tu-proyecto-default-rtdb.firebaseio.com" />
+            </div>
+            <div>
+              <label class="muted">Cloudinary Cloud Name / Upload Preset</label>
+              <input type="text" id="connCloudinaryPreset" placeholder="Cloud Name / Upload Preset" />
+            </div>
+            <div>
+              <label class="muted">Plantilla / Código de Verificación por Correo</label>
+              <input type="text" id="connEmailTemplate" placeholder="Plantilla de correo / servicio" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-purple" id="saveConnectionsBtn">Guardar y sincronizar</button>
+            <button class="btn-dark" id="pullCloudNowBtn">Actualizar desde nube</button>
+            <button class="btn-emerald" id="exportBackupBtn">Descargar respaldo JSON</button>
+            <label class="btn-dark" style="display: inline-flex; align-items: center; cursor: pointer;">
+              Restaurar respaldo JSON
+              <input type="file" id="importBackupInput" accept=".json" style="display: none;" />
+            </label>
+          </div>
+          <div id="connectionsStatusBadge" style="margin-top: 12px;"></div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 3: CÓDIGOS DE ACCESO (AGREGAR, EDITAR, PAUSAR, ELIMINAR) -->
+      <div class="admin-panel" id="tab-codigos">
+        <div class="card">
+          <span class="pill pill-em">Gestión de Códigos de Acceso</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Agregar, editar, activar o eliminar códigos</h3>
+          <input type="hidden" id="editingCodeId" value="" />
+          <div class="form-grid">
+            <div>
+              <label class="muted">Código de acceso</label>
+              <input type="text" id="newAccessCodeInput" placeholder="Escribe o genera un código" />
+            </div>
+            <div>
+              <label class="muted">Plan / Tipo</label>
+              <select id="newAccessPlanSelect">
+                <option value="Estándar $10 · 70/30">Estándar $10 · 70/30</option>
+                <option value="Premium $20 · 80/20">Premium $20 · 80/20</option>
+                <option value="Asesor / Equipo">Asesor / Equipo</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Límite de usos (0 = ilimitado)</label>
+              <input type="number" id="newAccessLimitInput" min="0" value="1" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-emerald" id="saveAccessCodeBtn">Guardar código</button>
+            <button class="btn-dark" id="autoGenCodeBtn">Generar código</button>
+            <button class="btn-dark" id="cancelEditCodeBtn" style="display: none;">Cancelar edición</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Plan</th>
+                  <th>Usos</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="accessCodesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 4: COMPROBANTES, AFILIADOS Y ENTRAR AL PANEL DEL INTEGRANTE -->
+      <div class="admin-panel" id="tab-comprobantes">
+        <div class="card">
+          <span class="pill pill-gold">Afiliados, Comprobantes y Acceso Directo</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Aprobar comprobantes, gestionar integrantes y entrar al panel de cualquier usuario</h3>
+          <div class="form-grid">
+            <div>
+              <label class="muted">Correo del afiliado</label>
+              <input type="email" id="adminAddSubEmail" placeholder="afiliado@correo.com" />
+            </div>
+            <div>
+              <label class="muted">Nombre completo</label>
+              <input type="text" id="adminAddSubName" placeholder="Nombre y Apellido" />
+            </div>
+            <div>
+              <label class="muted">Código del asesor</label>
+              <input type="text" id="adminAddSubAdvisor" placeholder="ESM-4829" />
+            </div>
+            <div>
+              <label class="muted">Tipo de Membresía</label>
+              <select id="adminAddSubPlan">
+                <option value="estandar">Estándar ($10 · 70/30)</option>
+                <option value="premium">Premium ($20 · 80/20)</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Estado inicial</label>
+              <select id="adminAddSubStatus">
+                <option value="aprobado">Aprobado (genera código)</option>
+                <option value="pendiente">Pendiente</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <button class="btn-emerald" id="adminAddSubmissionBtn">Agregar afiliado</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Integrante / Correo</th>
+                  <th>Plan</th>
+                  <th>Asesor</th>
+                  <th>Comprobante</th>
+                  <th>Estado</th>
+                  <th>Código Acceso</th>
+                  <th>Acciones (Entrar / Aprobar / Quitar)</th>
+                </tr>
+              </thead>
+              <tbody id="adminApprovalsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 5: CONTABILIDAD (EDITABLE Y ELIMINABLE) -->
+      <div class="admin-panel" id="tab-contabilidad">
+        <div class="card">
+          <span class="pill pill-gold">Contabilidad de la Empresa</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Agregar, editar o eliminar registros de asesores y ventas</h3>
+          <input type="hidden" id="editingAdvisorCode" value="" />
+          <div class="form-grid">
+            <div>
+              <label class="muted">Código del asesor</label>
+              <input type="text" id="accCodeInput" placeholder="Ej. ESM-4829" />
+            </div>
+            <div>
+              <label class="muted">Nombre o referencia</label>
+              <input type="text" id="accNameInput" placeholder="Nombre del asesor" />
+            </div>
+            <div>
+              <label class="muted">Afiliados registrados manuales ($10 c/u)</label>
+              <input type="number" id="accCountInput" min="0" value="0" />
+            </div>
+            <div>
+              <label class="muted">Aporte acumulado registrado ($)</label>
+              <input type="number" id="accCustomCompanyUsd" min="0" step="0.5" value="0" />
+            </div>
+          </div>
+          <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <button class="btn-gold" id="addAccountingRowBtn">Guardar en contabilidad</button>
+            <button class="btn-dark" id="cancelEditAccBtn" style="display: none;">Cancelar edición</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asesor / Registro</th>
+                  <th>Afiliados</th>
+                  <th>Total Generado</th>
+                  <th>Aporte Empresa ($)</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="accountingTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 6: PAGOS Y BLOQUEOS DE AFILIADOS (BLOQUEAR, DESBLOQUEAR Y ELIMINAR) -->
+      <div class="admin-panel" id="tab-pagos-admin">
+        <div class="card">
+          <span class="pill pill-gold">Control de Pagos Administrativos y Bloqueos</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Revisar comprobantes administrativos, bloquear, desbloquear o eliminar cuentas</h3>
+          <p class="muted" style="margin-top: 4px;">
+            Afiliados con 3 ventas sin reportar se bloquean automáticamente. Desde aquí puedes saldar su cuenta, bloquear, desbloquear o eliminar al integrante.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Afiliado</th>
+                  <th>Plan</th>
+                  <th>Pendiente Empresa ($)</th>
+                  <th>Ventas Pendientes</th>
+                  <th>Estado Cuenta</th>
+                  <th>Acciones Admin</th>
+                </tr>
+              </thead>
+              <tbody id="adminPaymentsControlBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 7: NOTIFICACIONES A LOS AFILIADOS -->
+      <div class="admin-panel" id="tab-notificaciones">
+        <div class="card">
+          <span class="pill pill-pur">Campanita de Notificaciones</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Enviar avisos de saldo pendiente, activación o anuncios a los afiliados</h3>
+          <div class="form-grid">
+            <div>
+              <label class="muted">Destinatario</label>
+              <select id="notifTargetSelect">
+                <option value="ALL">Todos los afiliados</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Tipo de aviso</label>
+              <select id="notifTypeSelect">
+                <option value="Saldo pendiente">Saldo pendiente</option>
+                <option value="Activación de cuenta">Activación de cuenta</option>
+                <option value="Anuncio Esmeralda">Anuncio Esmeralda</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Mensaje de la notificación</label>
+              <input type="text" id="notifMessageInput" placeholder="Ej. Tienes un saldo administrativo pendiente de $3.00" />
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <button class="btn-purple" id="sendNotificationBtn">Enviar notificación</button>
+          </div>
+          <div id="adminSentNotifsList" style="display: flex; flex-direction: column; gap: 8px; margin-top: 16px;"></div>
+        </div>
+      </div>
+
+      <!-- PESTAÑA 8: CATÁLOGO PARA EMPRENDER (CON VISTA PREVIA) Y ACADEMIA -->
+      <div class="admin-panel" id="tab-catalogo">
+        <div class="card">
+          <span class="pill pill-pur">Catálogo para Emprender y Formación</span>
+          <h3 style="margin-top: 8px; font-size: 1.18rem;">Agregar productos digitales con vista previa o materiales de academia</h3>
+          <div class="form-grid">
+            <div>
+              <label class="muted">Sección destino</label>
+              <select id="catItemSection">
+                <option value="catalogo">Catálogo para Emprender</option>
+                <option value="ofertas">Academia · Ofertas</option>
+                <option value="videos">Academia · Videos</option>
+                <option value="publicidad">Academia · Cómo hacer publicidad</option>
+                <option value="canva">Academia · Cómo utilizar Canva</option>
+                <option value="redes">Academia · Uso de redes sociales</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Título del producto o clase</label>
+              <input type="text" id="catItemTitle" placeholder="Título del material" />
+            </div>
+            <div>
+              <label class="muted">Enlace (Canva, Video, PDF o Drive)</label>
+              <input type="text" id="catItemLink" placeholder="https://..." />
+            </div>
+            <div>
+              <label class="muted">Imagen de vista previa (opcional)</label>
+              <input type="file" id="catItemPreviewFile" accept="image/*" />
+            </div>
+            <div>
+              <label class="muted">Descripción breve</label>
+              <input type="text" id="catItemDesc" placeholder="Descripción visible en la vista previa" />
+            </div>
+          </div>
+          <div style="margin-top: 14px;">
+            <button class="btn-emerald" id="addCatalogItemBtn">Publicar en catálogo / academia</button>
+          </div>
+          <div class="grid-3" id="adminCatalogList" style="margin-top: 16px;"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-view="view-explorar">Explorar</button>
-    <button class="nav-item" data-view="view-apps">Mis Apps</button>
-    <button class="nav-item" data-view="view-ganar">Ganar</button>
-    <button class="nav-item" data-view="view-cuenta">Cuenta</button>
-  </nav>
-
   <script>
-    const KEY = "estudio_emprende_v1";
-    const initial = {
-      plan: "gratis",
-      rate: 50.0,
-      referredBy: null,
-      selectedCategory: "Todos",
-      categories: ["Todos", "Calzado y Moda", "Sanes y Ahorro", "Hogar y Servicios"],
-      account: {
-        name: "Tienda Comunidad",
-        code: "MIRED26",
-        city: "Trujillo",
-        whatsapp: "584120000000"
+    const ADMIN_PASS = "esmeralda2026";
+    const STORAGE_KEY = "esmeralda_v12_full_ecosystem";
+    const MAX_UNPAID_CYCLES = 3;
+
+    const slides = [
+      {
+        tag: "Dossier 01 · 3 Páginas",
+        title: "Cómo Empezar desde Casa y Atraer Personas en Redes",
+        bullets: [
+          "Guía de 3 hojas sobre cómo usar TikTok, Instagram, Facebook y lives con naturalidad.",
+          "Ejemplos de mensajes para invitar y orientar sin presionar.",
+          "Apoyo de asesores con trayectoria dentro de Esmeralda."
+        ]
       },
-      items: [
+      {
+        tag: "Dossier 02 · 2 Páginas",
+        title: "Atención Humana y Seguimiento por WhatsApp",
+        bullets: [
+          "Dossier de 2 hojas para responder dudas con claridad y confianza.",
+          "Ejemplos de cómo acompañar a alguien desde el primer contacto.",
+          "Enfoque claro para trabajar a tu ritmo desde casa."
+        ]
+      },
+      {
+        tag: "Dossier 03 · 3 Páginas",
+        title: "Crecimiento en Equipo y Visión Sin Fronteras",
+        bullets: [
+          "Dossier de 3 hojas sobre cómo duplicar el aprendizaje con nuevos integrantes.",
+          "Ejemplos de organización de enlaces y metas semanales.",
+          "Construcción de comunidad con propósito a largo plazo."
+        ]
+      }
+    ];
+
+    const initialData = {
+      slideIdx: 0,
+      adminTab: "tab-empresa",
+      academiaTab: "ofertas",
+      adminUnlocked: false,
+      activeMemberEmail: "",
+      lastHeartbeatByEmail: {},
+      companyInfo: {
+        name: "Esmeralda Afiliados",
+        email: "esmeraldaafiliados@gmail.com",
+        bank: "Configurar cuenta bancaria / Pago Móvil en Panel Privado",
+        digitalWallet: "esmeraldaafiliados@gmail.com",
+        whatsapp: "584120000000",
+        note: "Envía el comprobante indicando tu correo o código de afiliado."
+      },
+      accessCodes: [],
+      connections: {
+        github: "",
+        firebase: "",
+        cloudinary: "",
+        emailTemplate: ""
+      },
+      wallMessages: [
         {
-          id: "1",
-          title: "Zapatos Adidas Runfalcon Originales",
-          store: "Paso Firme Store",
-          city: "Trujillo",
-          category: "Calzado y Moda",
-          priceUsd: 45,
-          whatsapp: "584120000001",
-          verified: true,
-          tags: ["zapatos", "adidas", "deportivos", "calzado"]
-        },
-        {
-          id: "2",
-          title: "San Quincenal de $25 — Grupo Organizado",
-          store: "Sanes al Día",
-          city: "Valera",
-          category: "Sanes y Ahorro",
-          priceUsd: 25,
-          whatsapp: "584120000002",
-          verified: true,
-          tags: ["san", "sanes", "ahorro", "cuotas"]
-        },
-        {
-          id: "3",
-          title: "Set de Organización para Hogar",
-          store: "Espacio Limpio",
-          city: "Carache",
-          category: "Hogar y Servicios",
-          priceUsd: 16,
-          whatsapp: "584120000003",
-          verified: false,
-          tags: ["hogar", "organizador", "casa"]
+          id: "msg_1",
+          author: "Esmeralda",
+          text: "¡Bienvenidos al muro de comunicación de Esmeralda! Aquí compartimos avances, consejos y apoyo para crecer juntos desde casa.",
+          time: "Hoy"
         }
       ],
-      sanes: [{ title: "San Fin de Año", quota: 15, spots: 10 }]
+      userCatalog: [
+        {
+          id: "cat_init_1",
+          section: "catalogo",
+          title: "Pack de Plantillas Editables en Canva para Afiliados",
+          desc: "Diseños listos para historias de Instagram, estados de WhatsApp y portadas de TikTok.",
+          link: "https://www.canva.com",
+          previewImg: ""
+        },
+        {
+          id: "cat_init_2",
+          section: "canva",
+          title: "Taller Práctico: Cómo Utilizar Canva desde el Celular",
+          desc: "Aprende a cambiar textos, colores y exportar tus piezas promocionales en minutos.",
+          link: "https://www.canva.com",
+          previewImg: ""
+        },
+        {
+          id: "cat_init_3",
+          section: "publicidad",
+          title: "Guía de Publicidad Orgánica y Embudos por WhatsApp",
+          desc: "Estrategia paso a paso para atraer prospectos diarios sin gastar en anuncios.",
+          link: "#view-academia",
+          previewImg: ""
+        },
+        {
+          id: "cat_init_4",
+          section: "redes",
+          title: "Domina TikTok, Instagram y Lives desde Casa",
+          desc: "Estructura de videos cortos de 15 segundos y guiones para transmisiones en vivo.",
+          link: "#view-academia",
+          previewImg: ""
+        },
+        {
+          id: "cat_init_5",
+          section: "ofertas",
+          title: "Bono Membresía Premium: 80% de Comisión Directa",
+          desc: "Los afiliados con plan Premium solo aportan el 20% administrativo a la empresa.",
+          link: "#view-panel-usuario",
+          previewImg: ""
+        },
+        {
+          id: "cat_init_6",
+          section: "videos",
+          title: "Video de Inducción: Primeros Pasos en Esmeralda",
+          desc: "Recorrido completo por tu panel privado, registro de comunidad y reporte de pagos.",
+          link: "#view-academia",
+          previewImg: ""
+        }
+      ],
+      advisors: [],
+      submissions: [],
+      memberLedgers: {},
+      notifications: []
     };
 
-    function load() {
+    function getCompanyShareRate(planType) {
+      return planType === "premium" ? 0.2 : 0.3;
+    }
+
+    function getAffiliateShareRate(planType) {
+      return planType === "premium" ? 0.8 : 0.7;
+    }
+
+    function ensureMemberLedger(email, planType = "estandar") {
+      const key = (email || "").toLowerCase();
+      if (!key) return null;
+      if (!db.memberLedgers[key]) {
+        db.memberLedgers[key] = {
+          planType,
+          unpaidCount: 0,
+          unpaidCompanyAmount: 0,
+          blocked: false,
+          history: []
+        };
+      }
+      return db.memberLedgers[key];
+    }
+
+    function loadState() {
       try {
-        const raw = JSON.parse(localStorage.getItem(KEY));
-        return raw ? { ...initial, ...raw, account: { ...initial.account, ...(raw.account || {}) } } : structuredClone(initial);
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return raw
+          ? {
+              ...initialData,
+              ...raw,
+              companyInfo: { ...initialData.companyInfo, ...(raw.companyInfo || {}) },
+              connections: { ...initialData.connections, ...(raw.connections || {}) },
+              memberLedgers: raw.memberLedgers || {},
+              notifications: Array.isArray(raw.notifications) ? raw.notifications : []
+            }
+          : structuredClone(initialData);
       } catch {
-        return structuredClone(initial);
+        return structuredClone(initialData);
       }
     }
 
-    let state = load();
-    const refFromUrl = new URLSearchParams(window.location.search).get("ref");
-    if (refFromUrl && !state.referredBy) {
-      state.referredBy = refFromUrl.trim().toUpperCase();
+    let db = loadState();
+
+    function getSharedPayload() {
+      return {
+        companyInfo: db.companyInfo,
+        accessCodes: db.accessCodes,
+        wallMessages: db.wallMessages,
+        userCatalog: db.userCatalog,
+        advisors: db.advisors,
+        submissions: db.submissions,
+        lastHeartbeatByEmail: db.lastHeartbeatByEmail,
+        memberLedgers: db.memberLedgers,
+        notifications: db.notifications
+      };
     }
 
-    function persist() {
-      localStorage.setItem(KEY, JSON.stringify(state));
+    function applySharedPayload(remote) {
+      if (!remote || typeof remote !== "object") return;
+      if (remote.companyInfo && typeof remote.companyInfo === "object") {
+        db.companyInfo = { ...db.companyInfo, ...remote.companyInfo };
+      }
+      if (Array.isArray(remote.accessCodes)) db.accessCodes = remote.accessCodes;
+      if (Array.isArray(remote.wallMessages)) db.wallMessages = remote.wallMessages;
+      if (Array.isArray(remote.userCatalog)) db.userCatalog = remote.userCatalog;
+      if (Array.isArray(remote.advisors)) db.advisors = remote.advisors;
+      if (Array.isArray(remote.submissions)) db.submissions = remote.submissions;
+      if (Array.isArray(remote.notifications)) db.notifications = remote.notifications;
+      if (remote.lastHeartbeatByEmail && typeof remote.lastHeartbeatByEmail === "object") {
+        db.lastHeartbeatByEmail = { ...db.lastHeartbeatByEmail, ...remote.lastHeartbeatByEmail };
+      }
+      if (remote.memberLedgers && typeof remote.memberLedgers === "object") {
+        db.memberLedgers = { ...db.memberLedgers, ...remote.memberLedgers };
+      }
+    }
+
+    function getFirebaseDbEndpoint() {
+      const val = ((db.connections && db.connections.firebase) || "").trim();
+      if (!val.startsWith("https://")) return "";
+      const clean = val.replace(/\/+$/, "");
+      return clean.endsWith(".json") ? clean : `${clean}/esmeralda_shared.json`;
+    }
+
+    async function pushToCloud() {
+      const endpoint = getFirebaseDbEndpoint();
+      if (!endpoint) return;
+      try {
+        await fetch(endpoint, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(getSharedPayload())
+        });
+      } catch {}
+    }
+
+    async function pullFromCloud(showToast = false) {
+      const endpoint = getFirebaseDbEndpoint();
+      if (!endpoint) {
+        if (showToast) notify("Agrega primero la URL de Firebase en Conexiones");
+        return;
+      }
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (remote) {
+          applySharedPayload(remote);
+          saveState(false);
+          renderAllUI();
+          if (showToast) notify("Datos actualizados desde la nube");
+        }
+      } catch {
+        if (showToast) notify("No se pudo actualizar desde la nube");
+      }
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const incomingSecret = urlParams.get("secret") || urlParams.get("code");
+    const incomingEmail = urlParams.get("email");
+    if (incomingSecret) {
+      document.getElementById("secretTokenInput").value = incomingSecret.trim().toUpperCase();
+    }
+    if (incomingEmail) {
+      document.getElementById("secretEmailInput").value = incomingEmail.trim().toLowerCase();
+    }
+
+    function saveState(syncCloud = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch {}
+      if (syncCloud) {
+        pushToCloud();
+      }
     }
 
     function notify(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      clearTimeout(window.__nTimer);
-      window.__nTimer = setTimeout(() => (el.style.display = "none"), 2200);
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => (el.style.display = "none"), 2800);
     }
 
-    function toBs(usd) {
-      return (Number(usd || 0) * Number(state.rate || 1)).toLocaleString("es-VE", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-      });
+    function createAccessCode() {
+      return `ACC-${Math.floor(100000 + Math.random() * 900000)}`;
     }
 
-    function switchView(viewId) {
+    function createAffiliateId() {
+      return `ESM-${Math.floor(1000 + Math.random() * 9000)}`;
+    }
+
+    function touchActivity(emailKey) {
+      if (!emailKey) return;
+      db.lastHeartbeatByEmail[emailKey.toLowerCase()] = Date.now();
+      saveState(true);
+    }
+
+    function getActiveSubmission() {
+      if (!db.activeMemberEmail) return null;
+      return db.submissions.find((s) => s.email.toLowerCase() === db.activeMemberEmail.toLowerCase()) || null;
+    }
+
+    // Bienvenida
+    let wTimer = null;
+    let wInt = null;
+
+    function closeWelcome() {
+      document.getElementById("welcomeBackdrop").classList.add("hidden");
+      clearTimeout(wTimer);
+      clearInterval(wInt);
+    }
+
+    function openWelcome() {
+      const modal = document.getElementById("welcomeBackdrop");
+      const bar = document.getElementById("welcomeBarFill");
+      const txt = document.getElementById("welcomeStatusText");
+      let sec = 5;
+      modal.classList.remove("hidden");
+      bar.style.width = "100%";
+      txt.textContent = `Cierre sugerido en ${sec}s — o toca la X cuando gustes.`;
+
+      clearTimeout(wTimer);
+      clearInterval(wInt);
+
+      wInt = setInterval(() => {
+        sec -= 1;
+        if (sec >= 0) {
+          bar.style.width = `${(sec / 5) * 100}%`;
+          txt.textContent = `Sugerencia: ${sec}s — puedes cerrarlo en cualquier momento con la X.`;
+        }
+      }, 1000);
+
+      wTimer = setTimeout(closeWelcome, 5000);
+    }
+
+    document.getElementById("closeWelcomeX").addEventListener("click", closeWelcome);
+
+    // Menú desplegable
+    const drawerEl = document.getElementById("menuDrawer");
+    const notifPopEl = document.getElementById("notifPopover");
+
+    document.getElementById("menuHamburgerBtn").addEventListener("click", () => {
+      notifPopEl.classList.remove("open");
+      const opened = drawerEl.classList.toggle("open");
+      document.getElementById("menuHamburgerBtn").setAttribute("aria-expanded", String(opened));
+    });
+
+    document.getElementById("notifBellBtn").addEventListener("click", () => {
+      drawerEl.classList.remove("open");
+      notifPopEl.classList.toggle("open");
+    });
+
+    function goView(viewId) {
+      drawerEl.classList.remove("open");
+      notifPopEl.classList.remove("open");
+      if (viewId === "view-admin" && !db.adminUnlocked) {
+        document.getElementById("adminSecretInput").value = "";
+        document.getElementById("adminAuthBackdrop").classList.remove("hidden");
+        return;
+      }
+      if (["view-panel-usuario", "view-mi-comunidad", "view-catalogo-emprender", "view-academia", "view-enfoque"].includes(viewId) && !db.activeMemberEmail) {
+        notify("Ingresa primero con tu código y correo en la página de inicio");
+        viewId = "view-inicio";
+      }
       document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.getElementById(viewId).classList.add("active");
-      document.querySelectorAll(".nav-item").forEach((b) => {
-        b.classList.toggle("active", b.dataset.view === viewId);
-      });
+      const targetView = document.getElementById(viewId);
+      if (targetView) targetView.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    document.querySelectorAll(".nav-item").forEach((btn) => {
-      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    document.querySelectorAll("[data-go]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.academiaTab) {
+          db.academiaTab = btn.dataset.academiaTab;
+          renderAcademiaSection();
+        }
+        goView(btn.dataset.go);
+      });
     });
 
-    document.getElementById("goAppsBtn").addEventListener("click", () => switchView("view-apps"));
-
-    function renderCategories() {
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = state.categories
-        .map((c) => `<button class="filter-pill ${state.selectedCategory === c ? "active" : ""}" data-c="${c}">${c}</button>`)
-        .join("");
-
-      bar.querySelectorAll(".filter-pill").forEach((pill) => {
-        pill.addEventListener("click", () => {
-          state.selectedCategory = pill.dataset.c;
-          renderCategories();
-          renderCatalog();
-        });
-      });
-    }
-
-    function renderCatalog() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("catalogGrid");
-
-      const matches = state.items.filter((item) => {
-        const catOk = state.selectedCategory === "Todos" || item.category === state.selectedCategory;
-        const text = [item.title, item.store, item.city, item.category, ...(item.tags || [])].join(" ").toLowerCase();
-        return catOk && (!query || text.includes(query));
-      });
-
-      if (!matches.length) {
-        grid.innerHTML = `<div class="card"><p class="muted">Sin resultados para "${query}". Intenta con otra palabra clave.</p></div>`;
-        return;
-      }
-
-      grid.innerHTML = matches
-        .map((item) => {
-          const wa = `https://wa.me/${item.whatsapp}?text=${encodeURIComponent(`Hola ${item.store}, vi "${item.title}" en EstudioEmprende.`)}`;
-          return `
-            <article class="card">
-              <div>
-                <div class="cover-box" style="margin-bottom: 12px;">
-                  <span class="cover-label">${item.category}</span>
-                  <span class="badge ${item.verified ? "emerald" : ""}">${item.verified ? "Verificado" : "Comunidad"}</span>
-                </div>
-                <h3 style="font-size: 1rem; margin-bottom: 4px;">${item.title}</h3>
-                <p class="muted">${item.store} · ${item.city}</p>
-              </div>
-              <div>
-                <div class="price-line">$${item.priceUsd} <span class="price-sub">/ ${toBs(item.priceUsd)} Bs</span></div>
-                <a href="${wa}" target="_blank" rel="noopener" style="display:block; margin-top:10px;">
-                  <button class="btn-primary" style="width:100%;">Contactar tienda</button>
-                </a>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    document.getElementById("searchInput").addEventListener("input", renderCatalog);
-
-    const modules = [
-      { id: "sanes", tag: "Finanzas", title: "Gestor de Sanes", desc: "Controla grupos de ahorro, cuotas y cupos.", req: "todo_incluido" },
-      { id: "publicar", tag: "Marketplace", title: "Publicar Producto", desc: "Sube tus artículos para que aparezcan en el buscador.", req: "todo_incluido" },
-      { id: "calc", tag: "Precios", title: "Calculadora Bimoneda", desc: "Calcula márgenes y precios en USD y Bs.", req: "gratis" },
-      { id: "academia", tag: "Afiliados", title: "Academia Exprés", desc: "Guía rápida para promover y ganar comisiones.", req: "afiliado" }
-    ];
-
-    const rank = { gratis: 0, afiliado: 1, todo_incluido: 2 };
-    const allowed = (req) => rank[state.plan] >= rank[req];
-
-    function renderSuite() {
-      const grid = document.getElementById("suiteGrid");
-      grid.innerHTML = modules
-        .map((m) => {
-          const ok = allowed(m.req);
-          return `
-            <div class="card ${ok ? "" : "locked"}">
-              <div>
-                <div class="badges" style="margin-bottom: 8px;">
-                  <span class="badge">${m.tag}</span>
-                  <span class="badge ${ok ? "emerald" : "amber"}">${ok ? "Activo" : "Plan " + m.req.replace("_", " ")}</span>
-                </div>
-                <h3 style="font-size: 1rem; margin-bottom: 4px;">${m.title}</h3>
-                <p class="muted">${m.desc}</p>
-              </div>
-              <button class="${ok ? "btn-primary" : "btn-soft"}" data-mod="${m.id}">
-                ${ok ? "Abrir herramienta" : "Desbloquear"}
-              </button>
-            </div>
-          `;
-        })
-        .join("");
-
-      grid.querySelectorAll("button[data-mod]").forEach((btn) => {
-        btn.addEventListener("click", () => openModule(btn.dataset.mod));
-      });
-    }
-
-    function openModule(id) {
-      const mod = modules.find((m) => m.id === id);
-      const box = document.getElementById("workspaceBox");
-
-      if (!allowed(mod.req)) {
-        box.innerHTML = `
-          <h3>${mod.title}</h3>
-          <p class="muted" style="margin: 8px 0 12px;">Este módulo requiere el plan <strong>${mod.req.replace("_", " ")}</strong>.</p>
-          <button class="btn-emerald" id="unlockDemo">Activar Todo Incluido (Prueba)</button>
-        `;
-        document.getElementById("unlockDemo").addEventListener("click", () => {
-          state.plan = "todo_incluido";
-          persist();
-          renderAll();
-          openModule(id);
-          notify("Modo Todo Incluido activado");
-        });
-        return;
-      }
-
-      if (id === "calc") {
-        box.innerHTML = `
-          <h3>Calculadora Bimoneda</h3>
-          <div class="form-grid">
-            <div><label class="muted">Costo ($)</label><input type="number" id="cCost" value="12" step="0.5" /></div>
-            <div><label class="muted">Margen (%)</label><input type="number" id="cMarg" value="30" step="1" /></div>
-          </div>
-          <p id="cOut" style="margin-top: 12px; font-weight: 700;"></p>
-        `;
-        const calc = () => {
-          const v = Number(document.getElementById("cCost").value || 0) * (1 + Number(document.getElementById("cMarg").value || 0) / 100);
-          document.getElementById("cOut").textContent = `Precio final: $${v.toFixed(2)} (${toBs(v)} Bs)`;
-        };
-        document.getElementById("cCost").addEventListener("input", calc);
-        document.getElementById("cMarg").addEventListener("input", calc);
-        calc();
-      } else if (id === "publicar") {
-        box.innerHTML = `
-          <h3>Publicar en el Buscador</h3>
-          <div class="form-grid">
-            <input type="text" id="pTitle" placeholder="Producto o servicio" />
-            <input type="text" id="pTags" placeholder="Etiquetas separadas por coma" />
-            <input type="number" id="pPrice" placeholder="Precio USD" />
-            <select id="pCat">
-              <option>Calzado y Moda</option>
-              <option>Sanes y Ahorro</option>
-              <option>Hogar y Servicios</option>
-            </select>
-          </div>
-          <button class="btn-primary" id="pSave" style="margin-top: 12px;">Publicar ahora</button>
-        `;
-        document.getElementById("pSave").addEventListener("click", () => {
-          const title = document.getElementById("pTitle").value.trim();
-          const priceUsd = Number(document.getElementById("pPrice").value || 0);
-          if (!title || priceUsd <= 0) return notify("Indica título y precio");
-          const tags = document.getElementById("pTags").value.toLowerCase().split(",").map((s) => s.trim()).filter(Boolean);
-          state.items.unshift({
-            id: String(Date.now()),
-            title,
-            store: state.account.name,
-            city: state.account.city,
-            category: document.getElementById("pCat").value,
-            priceUsd,
-            whatsapp: state.account.whatsapp,
-            verified: true,
-            tags
-          });
-          persist();
-          renderCatalog();
-          notify("Publicado en Explorar");
-        });
-      } else if (id === "sanes") {
-        box.innerHTML = `
-          <h3>Gestor de Sanes</h3>
-          <div class="form-grid">
-            <input type="text" id="sTitle" placeholder="Nombre del grupo" />
-            <input type="number" id="sQuota" placeholder="Cuota USD" />
-            <input type="number" id="sSpots" placeholder="Cupos" />
-          </div>
-          <button class="btn-primary" id="sAdd" style="margin-top: 12px;">Crear san</button>
-          <div style="margin-top: 12px;">
-            ${state.sanes.map((s) => `<p class="muted">• <strong>${s.title}</strong> — $${s.quota}/turno (${s.spots} cupos)</p>`).join("")}
-          </div>
-        `;
-        document.getElementById("sAdd").addEventListener("click", () => {
-          const title = document.getElementById("sTitle").value.trim();
-          const quota = Number(document.getElementById("sQuota").value || 0);
-          const spots = Number(document.getElementById("sSpots").value || 0);
-          if (!title || quota <= 0 || spots <= 0) return;
-          state.sanes.push({ title, quota, spots });
-          persist();
-          openModule("sanes");
-          notify("San agregado");
-        });
+    // Doble clic en Esmeralda para Panel Privado
+    document.getElementById("brandDoubleClick").addEventListener("dblclick", () => {
+      if (db.adminUnlocked) {
+        goView("view-admin");
       } else {
-        box.innerHTML = `
-          <h3>Academia Exprés</h3>
-          <p class="muted" style="margin-top: 6px;">Comparte tu enlace de afiliado en WhatsApp y redes mostrando cómo funciona el buscador de productos y la suite de herramientas.</p>
-        `;
+        document.getElementById("adminSecretInput").value = "";
+        document.getElementById("adminAuthBackdrop").classList.remove("hidden");
       }
-    }
-
-    function renderAffiliates() {
-      const pct = state.plan === "todo_incluido" ? 70 : state.plan === "afiliado" ? 60 : 0;
-      const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(state.account.code)}`;
-      document.getElementById("kpiComm").textContent = `${pct}%`;
-      document.getElementById("kpiRefBy").textContent = state.referredBy || "Directo";
-      document.getElementById("kpiVip").textContent = `$${((20 * pct) / 100).toFixed(2)}`;
-      document.getElementById("refUrlInput").value = link;
-      document.getElementById("shareText").value = `Únete a ${state.account.name} para encontrar productos, gestionar sanes y ganar comisiones: ${link}`;
-    }
-
-    document.getElementById("copyUrlBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("refUrlInput").value);
-      notify("Enlace copiado");
     });
 
-    document.getElementById("copyMsgBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText(document.getElementById("shareText").value);
-      notify("Mensaje copiado");
+    document.getElementById("closeAdminAuthX").addEventListener("click", () => {
+      document.getElementById("adminAuthBackdrop").classList.add("hidden");
     });
 
-    function renderAccount() {
-      document.getElementById("planSelect").value = state.plan;
-      document.getElementById("ratePill").textContent = `Tasa: ${Number(state.rate).toFixed(2)} Bs/$`;
-      document.getElementById("accName").value = state.account.name;
-      document.getElementById("accCode").value = state.account.code;
-      document.getElementById("accCity").value = state.account.city;
-      document.getElementById("accRate").value = state.rate;
+    document.getElementById("enterAdminBtn").addEventListener("click", () => {
+      if (document.getElementById("adminSecretInput").value === ADMIN_PASS) {
+        db.adminUnlocked = true;
+        touchActivity("esmeraldaafiliados@gmail.com");
+        saveState(true);
+        document.getElementById("adminAuthBackdrop").classList.add("hidden");
+        renderAllUI();
+        goView("view-admin");
+        notify("Panel Privado abierto");
+      } else {
+        notify("Contraseña incorrecta");
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      db.adminUnlocked = false;
+      saveState(false);
+      renderAllUI();
+      goView("view-inicio");
+      notify("Panel Privado bloqueado");
+    });
+
+    // Pestañas horizontales del Panel Privado
+    function setAdminTab(tabId) {
+      db.adminTab = tabId;
+      saveState(false);
+      document.querySelectorAll(".admin-tab-btn[data-atab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.atab === tabId);
+      });
+      document.querySelectorAll(".admin-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === tabId);
+      });
     }
 
-    document.getElementById("planSelect").addEventListener("change", (e) => {
-      state.plan = e.target.value;
-      persist();
-      renderAll();
-      notify("Plan actualizado");
+    document.querySelectorAll(".admin-tab-btn[data-atab]").forEach((btn) => {
+      btn.addEventListener("click", () => setAdminTab(btn.dataset.atab));
     });
 
-    document.getElementById("saveAccBtn").addEventListener("click", () => {
-      state.account.name = document.getElementById("accName").value.trim() || "Tienda Comunidad";
-      state.account.code = (document.getElementById("accCode").value.trim() || "MIRED26").toUpperCase();
-      state.account.city = document.getElementById("accCity").value.trim() || "Venezuela";
-      const r = Number(document.getElementById("accRate").value);
-      if (r > 0) state.rate = r;
-      persist();
-      renderAll();
-      notify("Configuración guardada");
-    });
+    // Carrusel
+    function renderSlideShow() {
+      const s = slides[db.slideIdx] || slides[0];
+      document.getElementById("carouselBox").innerHTML = `
+        <span class="pill pill-em">${s.tag}</span>
+        <h3 style="margin-top: 10px; font-size: 1.22rem;">${s.title}</h3>
+        <ul class="list-clean" style="margin-top: 10px;">
+          ${s.bullets.map((b) => `<li>${b}</li>`).join("")}
+        </ul>
+      `;
 
-    function renderAll() {
-      renderAccount();
-      renderCategories();
-      renderCatalog();
-      renderSuite();
-      renderAffiliates();
+      document.getElementById("carouselDots").innerHTML = slides
+        .map((_, idx) => `<button class="dot ${idx === db.slideIdx ? "active" : ""}" data-sidx="${idx}" aria-label="Slide ${idx + 1}"></button>`)
+        .join("");
+
+      document.querySelectorAll("[data-sidx]").forEach((d) => {
+        d.addEventListener("click", () => {
+          db.slideIdx = Number(d.dataset.sidx);
+          saveState(false);
+          renderSlideShow();
+        });
+      });
     }
 
-    renderAll();
-    persist();
+    document.getElementById("nextGuideBtn").addEventListener("click", () => {
+      db.slideIdx = (db.slideIdx + 1) % slides.length;
+      saveState(false);
+      renderSlideShow();
+    });
+
+    document.getElementById("prevGuideBtn").addEventListener("click", () => {
+      db.slideIdx = (db.slideIdx - 1 + slides.length) % slides.length;
+      saveState(false);
+      renderSlideShow();
+    });
+
+    // Renderizar datos de la empresa en carteles
+    function renderCompanyBanners() {
+      const c = db.companyInfo;
+      const waClean = (c.whatsapp || "584120000000").replace(/\D/g, "");
+      document.getElementById("headerWhatsappLink").href = `https://wa.me/${waClean}?text=Hola%2C%20quiero%20comunicarme%20con%20la%20administraci%C3%B3n%20de%20Esmeralda.`;
+
+      const html = `
+        <span class="pill pill-gold">Datos Oficiales de Pago · ${c.name}</span>
+        <ul class="list-clean" style="margin-top: 8px;">
+          <li><strong>Correo oficial:</strong> ${c.email}</li>
+          <li><strong>Cuenta / Pago Móvil:</strong> ${c.bank}</li>
+          <li><strong>Zelle / Binance / Digital:</strong> ${c.digitalWallet}</li>
+          <li><strong>Instrucción:</strong> ${c.note}</li>
+        </ul>
+      `;
+      const pubBox = document.getElementById("publicCompanyPaymentBox");
+      const memBox = document.getElementById("memberCompanyCartel");
+      if (pubBox) pubBox.innerHTML = html;
+      if (memBox) memBox.innerHTML = html;
+    }
+
+    // Muro de comunicación
+    function renderWall() {
+      document.getElementById("wallFeedList").innerHTML = db.wallMessages
+        .map((m) => `
+          <div class="msg-item">
+            <div style="display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <strong style="color: var(--emerald-bright);">${m.author}</strong>
+              <span class="muted" style="font-size: 0.78rem;">${m.time}</span>
+            </div>
+            <p style="margin-top: 6px; color: #e2e8f0; font-size: 0.9rem;">${m.text}</p>
+          </div>
+        `)
+        .join("");
+    }
+
+    document.getElementById("postWallBtn").addEventListener("click", () => {
+      const author = document.getElementById("wallAuthorInput").value.trim() || "Integrante";
+      const text = document.getElementById("wallMessageInput").value.trim();
+      if (!text) return notify("Escribe un mensaje para el muro");
+
+      db.wallMessages.unshift({
+        id: "msg_" + Date.now(),
+        author,
+        text,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      touchActivity(db.activeMemberEmail || author);
+      document.getElementById("wallMessageInput").value = "";
+      saveState(true);
+      renderAllUI();
+      notify("Mensaje publicado en el muro");
+    });
+
+    // Subir comprobante de afiliación
+    document.getElementById("submitReceiptBtn").addEventListener("click", () => {
+      const advisorCode = (document.getElementById("subAdvisorCode").value.trim() || "SIN-CODIGO").toUpperCase();
+      const email = document.getElementById("subNewEmail").value.trim().toLowerCase();
+      const planType = document.getElementById("subPlanType").value;
+      const receiptRef = document.getElementById("subReceiptRef").value.trim() || "Comprobante adjunto";
+      const accepted = document.getElementById("acceptPoliciesCheckbox").checked;
+      const fileInput = document.getElementById("subReceiptFile");
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!email) return notify("Ingresa el correo del nuevo afiliado");
+      if (!file) return notify("Selecciona la foto del comprobante");
+      if (!accepted) return notify("Acepta las Políticas y Condiciones para continuar");
+
+      if (!db.advisors.some((a) => a.code === advisorCode)) {
+        db.advisors.push({ code: advisorCode, name: advisorCode, extraSales: 0, customCompanyUsd: 0 });
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const photoDataUrl = typeof reader.result === "string" ? reader.result : "";
+        db.submissions.unshift({
+          id: "sub_" + Date.now(),
+          fullName: email.split("@")[0],
+          email,
+          idDoc: "",
+          phone: "",
+          country: "",
+          planType,
+          advisorCode,
+          receiptRef,
+          receiptPhoto: photoDataUrl,
+          status: "pendiente",
+          secretToken: "",
+          username: "",
+          password: "",
+          affCode: "",
+          emailVerified: false
+        });
+
+        document.getElementById("subNewEmail").value = "";
+        document.getElementById("subReceiptRef").value = "";
+        document.getElementById("acceptPoliciesCheckbox").checked = false;
+        fileInput.value = "";
+        saveState(true);
+        renderAllUI();
+
+        document.getElementById("receiptFeedbackBox").innerHTML = `
+          <div class="slide-box">
+            <span class="pill pill-gold">Comprobante Enviado</span>
+            <p class="muted" style="margin-top: 6px;">
+              Correo: <strong>${email}</strong> · Plan: <strong>${planType === "premium" ? "Premium ($20)" : "Estándar ($10)"}</strong> · Asesor: <strong>${advisorCode}</strong>
+            </p>
+            ${photoDataUrl ? `<img src="${photoDataUrl}" alt="Vista previa del comprobante" class="receipt-thumb" style="margin-top: 10px;" />` : ""}
+          </div>
+        `;
+        notify("Comprobante enviado para verificación");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Acceso por código + correo + contraseña
+    document.getElementById("activateSecretAccessBtn").addEventListener("click", () => {
+      const token = document.getElementById("secretTokenInput").value.trim().toUpperCase();
+      const email = document.getElementById("secretEmailInput").value.trim().toLowerCase();
+      const pass = document.getElementById("secretPassInput").value.trim();
+
+      if (!email || pass.length < 4) {
+        return notify("Ingresa tu correo y una contraseña de al menos 4 caracteres");
+      }
+
+      const codeEntry = token
+        ? db.accessCodes.find(
+            (c) => c.code.toUpperCase() === token && c.active && (c.maxUses === 0 || c.uses < c.maxUses)
+          )
+        : null;
+
+      let item = db.submissions.find(
+        (s) => s.status === "aprobado" && s.email.toLowerCase() === email && (!token || s.secretToken.toUpperCase() === token)
+      );
+
+      if (!item) {
+        item = db.submissions.find(
+          (s) => s.status === "aprobado" && s.email.toLowerCase() === email && s.password === pass
+        );
+      }
+
+      if (!item && codeEntry) {
+        codeEntry.uses += 1;
+        const isPrem = (codeEntry.plan || "").toLowerCase().includes("premium");
+        item = {
+          id: "sub_" + Date.now(),
+          fullName: email.split("@")[0],
+          email,
+          idDoc: "",
+          phone: "",
+          country: "",
+          planType: isPrem ? "premium" : "estandar",
+          advisorCode: "DIRECTO",
+          receiptRef: `Código ${codeEntry.code}`,
+          receiptPhoto: "",
+          status: "aprobado",
+          secretToken: codeEntry.code,
+          username: "",
+          password: pass,
+          affCode: createAffiliateId(),
+          emailVerified: true
+        };
+        db.submissions.unshift(item);
+      } else if (codeEntry && item && item.secretToken.toUpperCase() === codeEntry.code.toUpperCase() && !item.password) {
+        codeEntry.uses += 1;
+      }
+
+      if (!item) {
+        return notify("Verifica tu código de acceso, correo o contraseña");
+      }
+
+      const prefix = email.split("@")[0].replace(/[^a-zA-Z0-9]/g, "").slice(0, 10) || "miembro";
+      item.username = item.username || `${prefix}_${Math.floor(10 + Math.random() * 89)}`;
+      item.password = pass;
+      item.affCode = item.affCode || createAffiliateId();
+      db.activeMemberEmail = item.email;
+      ensureMemberLedger(item.email, item.planType || "estandar");
+      touchActivity(item.email);
+      saveState(true);
+      renderAllUI();
+      goView("view-panel-usuario");
+      notify("Bienvenido/a a tu Panel Privado");
+    });
+
+    document.getElementById("memberLogoutBtn").addEventListener("click", () => {
+      db.activeMemberEmail = "";
+      saveState(false);
+      renderAllUI();
+      goView("view-inicio");
+      notify("Sesión cerrada");
+    });
+
+    // Notificaciones del usuario
+    function renderNotificationsUI() {
+      const bellBtn = document.getElementById("notifBellBtn");
+      const badgeEl = document.getElementById("notifBadgeCount");
+      const listEl = document.getElementById("notifListContainer");
+
+      if (!db.activeMemberEmail) {
+        bellBtn.classList.remove("visible");
+        notifPopEl.classList.remove("open");
+        return;
+      }
+
+      bellBtn.classList.add("visible");
+      const myEmail = db.activeMemberEmail.toLowerCase();
+      const myNotifs = db.notifications.filter((n) => n.target === "ALL" || n.target.toLowerCase() === myEmail);
+      const unread = myNotifs.filter((n) => !(n.readBy || []).includes(myEmail)).length;
+
+      badgeEl.textContent = String(unread);
+      badgeEl.style.display = unread > 0 ? "grid" : "none";
+
+      listEl.innerHTML = myNotifs.length
+        ? myNotifs
+            .map((n) => `
+              <div class="msg-item" style="padding: 10px;">
+                <div style="display: flex; justify-content: space-between; gap: 6px;">
+                  <span class="pill pill-gold" style="font-size: 0.65rem;">${n.type}</span>
+                  <span class="muted" style="font-size: 0.72rem;">${n.time}</span>
+                </div>
+                <p style="margin-top: 6px; font-size: 0.84rem; color: #f8fafc;">${n.message}</p>
+              </div>
+            `)
+            .join("")
+        : `<p class="muted" style="font-size: 0.84rem;">No tienes notificaciones nuevas.</p>`;
+    }
+
+    document.getElementById("markNotifsReadBtn").addEventListener("click", () => {
+      if (!db.activeMemberEmail) return;
+      const myEmail = db.activeMemberEmail.toLowerCase();
+      db.notifications.forEach((n) => {
+        if (!Array.isArray(n.readBy)) n.readBy = [];
+        if (!n.readBy.includes(myEmail)) n.readBy.push(myEmail);
+      });
+      saveState(true);
+      renderNotificationsUI();
+    });
+
+    // Renderizar Panel del Usuario y Pagos (70/30 o 80/20 Premium)
+    function renderMemberDashboard() {
+      const stageMenu = document.getElementById("memberStageMenu");
+      const sub = getActiveSubmission();
+
+      if (!db.activeMemberEmail || !sub) {
+        stageMenu.style.display = "none";
+        return;
+      }
+
+      stageMenu.style.display = "block";
+      const displayName = sub.fullName || sub.email.split("@")[0];
+      const planType = sub.planType || "estandar";
+      const isPremium = planType === "premium";
+      const compPct = isPremium ? 20 : 30;
+      const affPct = isPremium ? 80 : 70;
+
+      document.getElementById("drawerMyCommunityLabel").textContent = `Comunidad de ${displayName}`;
+      document.getElementById("myCommunityHeading").textContent = `Comunidad de ${displayName} (${sub.affCode})`;
+      document.getElementById("memberPlanBadge").textContent = isPremium
+        ? "Membresía Premium · 80% Afiliado / 20% Empresa"
+        : "Membresía Estándar · 70% Afiliado / 30% Empresa";
+      document.getElementById("memberWelcomeHeading").textContent = `Panel Privado de ${displayName}`;
+      document.getElementById("memberSubInfo").innerHTML = `Correo: <strong>${sub.email}</strong> · Tu Código de Afiliado: <strong style="color: var(--emerald-bright);">${sub.affCode}</strong>`;
+      document.getElementById("memberSplitRulePill").textContent = `Regla ${affPct}% Afiliado / ${compPct}% Empresa`;
+      document.getElementById("memberRuleExplanation").innerHTML = isPremium
+        ? `<strong>Beneficio Premium activo:</strong> Por cada venta que generes conservas el <strong>80% para ti</strong> y solo aportas el <strong>20% a la empresa</strong> por gastos administrativos. Si acumulas <strong>3 ventas pendientes sin reportar el 20%</strong>, tu cuenta se bloqueará hasta subir tu comprobante.`
+        : `<strong>Aviso de trabajo:</strong> Por cada venta que generes conservas el <strong>70% para ti</strong> y el <strong>30% corresponde a la empresa</strong> por gastos administrativos. Si acumulas <strong>3 ventas pendientes sin reportar el 30%</strong>, tu cuenta se bloqueará hasta subir tu comprobante.`;
+
+      const ledger = ensureMemberLedger(sub.email, planType);
+      ledger.planType = planType;
+
+      const badge = document.getElementById("memberStatusBadge");
+      const lockBanner = document.getElementById("memberLockBanner");
+      const registerSaleBtn = document.getElementById("registerSaleBtn");
+
+      if (ledger.blocked) {
+        badge.className = "pill pill-danger";
+        badge.textContent = "Cuenta Bloqueada (3 Pendientes)";
+        lockBanner.style.display = "block";
+        registerSaleBtn.disabled = true;
+      } else {
+        badge.className = "pill pill-em";
+        badge.textContent = `Cuenta Activa · ${ledger.unpaidCount}/${MAX_UNPAID_CYCLES} Pendientes`;
+        lockBanner.style.display = "none";
+        registerSaleBtn.disabled = false;
+      }
+
+      const totalAffiliateEarned = ledger.history
+        .filter((h) => h.kind === "venta")
+        .reduce((acc, h) => acc + h.affiliateShare, 0);
+
+      document.getElementById("memberPaymentMetrics").innerHTML = `
+        <div class="msg-item">
+          <span class="muted" style="font-size: 0.78rem;">${affPct}% Generado para Ti</span>
+          <h3 style="margin-top: 4px; color: var(--emerald-bright);">$${totalAffiliateEarned.toFixed(2)}</h3>
+        </div>
+        <div class="msg-item">
+          <span class="muted" style="font-size: 0.78rem;">${compPct}% Pendiente a la Empresa</span>
+          <h3 style="margin-top: 4px; color: var(--gold-light);">$${ledger.unpaidCompanyAmount.toFixed(2)}</h3>
+        </div>
+        <div class="msg-item">
+          <span class="muted" style="font-size: 0.78rem;">Ventas Pendientes de Reporte</span>
+          <h3 style="margin-top: 4px; color: ${ledger.blocked ? "#fca5a5" : "#f8fafc"};">${ledger.unpaidCount} de ${MAX_UNPAID_CYCLES}</h3>
+        </div>
+      `;
+
+      const histBody = document.getElementById("memberPaymentHistoryBody");
+      histBody.innerHTML = ledger.history.length
+        ? ledger.history
+            .map((h) => `
+              <tr>
+                <td>${h.kind === "venta" ? `Venta (${affPct}/${compPct})` : `Comprobante ${compPct}%`}</td>
+                <td>${h.detail}</td>
+                <td>$${h.affiliateShare.toFixed(2)}</td>
+                <td>$${h.companyShare.toFixed(2)}</td>
+                <td>${h.receiptPhoto ? `<a href="${h.receiptPhoto}" target="_blank" rel="noopener"><img src="${h.receiptPhoto}" class="receipt-thumb" style="max-width:70px; max-height:48px;" alt="Comprobante" /></a>` : "—"}</td>
+                <td><span class="pill ${h.status === "Reportado" ? "pill-em" : "pill-gold"}">${h.status}</span></td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="6" class="muted">Sin movimientos registrados aún.</td></tr>`;
+
+      renderMyCommunityTable(sub.affCode, displayName);
+    }
+
+    document.getElementById("registerSaleBtn").addEventListener("click", () => {
+      const sub = getActiveSubmission();
+      if (!sub) return;
+      const planType = sub.planType || "estandar";
+      const ledger = ensureMemberLedger(sub.email, planType);
+
+      if (ledger.blocked) {
+        return notify("Tu cuenta está bloqueada por acumular 3 ventas pendientes");
+      }
+
+      const amount = Number(document.getElementById("saleAmountInput").value || 0);
+      if (!amount || amount <= 0) {
+        return notify("Ingresa un monto de venta válido");
+      }
+
+      const affRate = getAffiliateShareRate(planType);
+      const compRate = getCompanyShareRate(planType);
+      const affiliateShare = Number((amount * affRate).toFixed(2));
+      const companyShare = Number((amount * compRate).toFixed(2));
+
+      ledger.unpaidCount += 1;
+      ledger.unpaidCompanyAmount = Number((ledger.unpaidCompanyAmount + companyShare).toFixed(2));
+
+      if (ledger.unpaidCount >= MAX_UNPAID_CYCLES) {
+        ledger.blocked = true;
+      }
+
+      ledger.history.unshift({
+        id: "mov_" + Date.now(),
+        kind: "venta",
+        detail: `Venta de $${amount.toFixed(2)}`,
+        affiliateShare,
+        companyShare,
+        receiptPhoto: "",
+        status: `${Math.round(compRate * 100)}% Pendiente`
+      });
+
+      saveState(true);
+      renderAllUI();
+
+      if (ledger.blocked) {
+        notify("Se acumularon 3 ventas pendientes: cuenta bloqueada hasta reportar pago");
+      } else {
+        notify(`Venta registrada: $${affiliateShare.toFixed(2)} para ti · $${companyShare.toFixed(2)} empresa`);
+      }
+    });
+
+    document.getElementById("reportCompanyPaymentBtn").addEventListener("click", () => {
+      const sub = getActiveSubmission();
+      if (!sub) return;
+      const ledger = ensureMemberLedger(sub.email, sub.planType || "estandar");
+      const rawNote = document.getElementById("payCompanyInput").value.trim();
+      const fileInput = document.getElementById("adminPayReceiptFile");
+      const file = fileInput.files && fileInput.files[0];
+
+      const parsedNum = parseFloat(rawNote.replace(",", "."));
+      const paidAmount = !Number.isNaN(parsedNum) && parsedNum > 0 ? parsedNum : ledger.unpaidCompanyAmount;
+
+      if (ledger.unpaidCompanyAmount <= 0 && ledger.unpaidCount === 0 && !file) {
+        return notify("No tienes saldo pendiente en este momento");
+      }
+
+      const finalizeReport = (photoDataUrl) => {
+        const applied = Math.min(ledger.unpaidCompanyAmount, paidAmount || ledger.unpaidCompanyAmount);
+        ledger.unpaidCompanyAmount = Math.max(0, Number((ledger.unpaidCompanyAmount - applied).toFixed(2)));
+
+        if (ledger.unpaidCompanyAmount === 0) {
+          ledger.unpaidCount = 0;
+          ledger.blocked = false;
+        } else if (paidAmount >= ledger.unpaidCompanyAmount * 0.5) {
+          ledger.unpaidCount = Math.max(0, ledger.unpaidCount - 1);
+          if (ledger.unpaidCount < MAX_UNPAID_CYCLES) {
+            ledger.blocked = false;
+          }
+        }
+
+        ledger.history.unshift({
+          id: "mov_" + Date.now(),
+          kind: "pago",
+          detail: rawNote || `Comprobante administrativo ($${applied.toFixed(2)})`,
+          affiliateShare: 0,
+          companyShare: applied,
+          receiptPhoto: photoDataUrl,
+          status: "Reportado"
+        });
+
+        document.getElementById("payCompanyInput").value = "";
+        fileInput.value = "";
+        saveState(true);
+        renderAllUI();
+        notify("Comprobante administrativo enviado y saldo actualizado");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finalizeReport(typeof reader.result === "string" ? reader.result : "");
+        reader.readAsDataURL(file);
+      } else {
+        finalizeReport("");
+      }
+    });
+
+    // Registro de Mi Comunidad desde el Panel Privado del Afiliado
+    document.getElementById("registerDownlineMemberBtn").addEventListener("click", () => {
+      const sponsor = getActiveSubmission();
+      if (!sponsor) return;
+
+      const firstName = document.getElementById("newMemberFirstName").value.trim();
+      const lastName = document.getElementById("newMemberLastName").value.trim();
+      const idDoc = document.getElementById("newMemberIdDoc").value.trim();
+      const phone = document.getElementById("newMemberPhone").value.trim();
+      const country = document.getElementById("newMemberCountry").value;
+      const planType = document.getElementById("newMemberPlanSelect").value;
+      const email = document.getElementById("newMemberEmail").value.trim().toLowerCase();
+      const emailConfirm = document.getElementById("newMemberEmailConfirm").value.trim().toLowerCase();
+      const verified = document.getElementById("verifyEmailOwnershipCheck").checked;
+
+      if (!firstName || !lastName || !idDoc || !phone || !email) {
+        return notify("Completa nombre, apellido, documento, teléfono y correo");
+      }
+      if (email !== emailConfirm) {
+        return notify("Los correos electrónicos no coinciden");
+      }
+      if (!verified) {
+        return notify("Marca la verificación de correo electrónico para continuar");
+      }
+      if (db.submissions.some((s) => s.email.toLowerCase() === email)) {
+        return notify("Este correo ya se encuentra registrado en la comunidad");
+      }
+
+      const generatedCode = createAccessCode();
+      const newAffCode = createAffiliateId();
+      const fullName = `${firstName} ${lastName}`;
+
+      db.accessCodes.unshift({
+        id: "code_" + Date.now(),
+        code: generatedCode,
+        plan: planType === "premium" ? "Premium $20 · 80/20" : "Estándar $10 · 70/30",
+        uses: 0,
+        maxUses: 1,
+        active: true
+      });
+
+      db.submissions.unshift({
+        id: "sub_" + Date.now(),
+        fullName,
+        email,
+        idDoc,
+        phone,
+        country,
+        planType,
+        advisorCode: sponsor.affCode,
+        receiptRef: `Registrado por ${sponsor.affCode}`,
+        receiptPhoto: "",
+        status: "aprobado",
+        secretToken: generatedCode,
+        username: "",
+        password: "",
+        affCode: newAffCode,
+        emailVerified: true
+      });
+
+      ensureMemberLedger(email, planType);
+
+      if (!db.advisors.some((a) => a.code === sponsor.affCode)) {
+        db.advisors.push({ code: sponsor.affCode, name: sponsor.fullName || sponsor.email, extraSales: 0, customCompanyUsd: 0 });
+      }
+
+      const inviteLink = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(generatedCode)}&email=${encodeURIComponent(email)}`;
+      const waText = encodeURIComponent(
+        `¡Hola ${firstName}! Ya estás registrado/a en la comunidad de Esmeralda.
+
+Tu código de acceso es: ${generatedCode}
+Tu correo: ${email}
+
+Entra aquí, crea tu contraseña y abre tu panel privado:
+${inviteLink}`
+      );
+      const cleanPhone = phone.replace(/\D/g, "");
+      const waUrl = cleanPhone ? `https://wa.me/${cleanPhone}?text=${waText}` : `https://wa.me/?text=${waText}`;
+
+      document.getElementById("generatedInviteResultBox").innerHTML = `
+        <div class="slide-box">
+          <span class="pill pill-em">Registro Completado y Correo Verificado</span>
+          <h3 style="margin-top: 8px;">Código de Acceso Generado: <span style="color: var(--gold-light);">${generatedCode}</span></h3>
+          <p class="muted" style="margin-top: 6px;">
+            Entrega este código a <strong>${fullName}</strong> (${country}). Al ingresar con su correo y crear su contraseña accederá a su propio panel privado.
+          </p>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="${waUrl}" target="_blank" rel="noopener" style="text-decoration: none;">
+              <button class="btn-emerald" type="button">Enviar enlace y código por WhatsApp</button>
+            </a>
+            <button class="btn-dark" type="button" onclick="navigator.clipboard && navigator.clipboard.writeText('${generatedCode}'); notify('Código copiado');">Copiar código</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("newMemberFirstName").value = "";
+      document.getElementById("newMemberLastName").value = "";
+      document.getElementById("newMemberIdDoc").value = "";
+      document.getElementById("newMemberPhone").value = "";
+      document.getElementById("newMemberEmail").value = "";
+      document.getElementById("newMemberEmailConfirm").value = "";
+
+      saveState(true);
+      renderAllUI();
+      notify(`Integrante registrado. Código: ${generatedCode}`);
+    });
+
+    function renderMyCommunityTable(sponsorAffCode, sponsorName) {
+      const tbody = document.getElementById("myCommunityTableBody");
+      const downline = db.submissions.filter((s) => s.advisorCode === sponsorAffCode);
+      tbody.innerHTML = downline.length
+        ? downline
+            .map((m) => {
+              const inviteLink = `${window.location.origin}${window.location.pathname}?code=${encodeURIComponent(m.secretToken)}&email=${encodeURIComponent(m.email)}`;
+              const waMsg = encodeURIComponent(
+                `Hola ${m.fullName || m.email}, te saluda ${sponsorName} de Esmeralda. Tu código de acceso es ${m.secretToken}. Entra con tu correo (${m.email}) y crea tu contraseña aquí: ${inviteLink}`
+              );
+              const cleanPhone = (m.phone || "").replace(/\D/g, "");
+              const waHref = cleanPhone ? `https://wa.me/${cleanPhone}?text=${waMsg}` : `https://wa.me/?text=${waMsg}`;
+              return `
+                <tr>
+                  <td><strong>${m.fullName || m.email}</strong></td>
+                  <td>${m.idDoc || "—"}</td>
+                  <td>${m.country || "—"} · ${m.phone || "—"}</td>
+                  <td>${m.email} <span class="pill pill-em" style="font-size:0.65rem;">Verificado</span></td>
+                  <td>${m.planType === "premium" ? "Premium (80/20)" : "Estándar (70/30)"}</td>
+                  <td><code>${m.secretToken || "—"}</code></td>
+                  <td>
+                    <a href="${waHref}" target="_blank" rel="noopener" style="text-decoration:none;">
+                      <button class="btn-emerald" type="button" style="padding: 5px 9px; font-size: 0.75rem;">WhatsApp</button>
+                    </a>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="7" class="muted">Aún no has registrado integrantes en tu comunidad. Usa el formulario de arriba para crear el primero.</td></tr>`;
+    }
+
+    // Vista previa de productos del Catálogo
+    function openCatalogPreview(item) {
+      document.getElementById("previewCategoryBadge").textContent = item.section === "catalogo" ? "Catálogo para Emprender" : `Academia · ${item.section}`;
+      document.getElementById("previewTitle").textContent = item.title;
+      document.getElementById("previewDesc").textContent = item.desc;
+      const mediaBox = document.getElementById("previewMediaContainer");
+      mediaBox.innerHTML = item.previewImg
+        ? `<img src="${item.previewImg}" alt="${item.title}" style="width:100%; max-height:260px; object-fit:cover; border-radius:14px; border:1px solid var(--line);" />`
+        : `<div class="catalog-cover" style="height:170px;">Vista previa digital: ${item.title}</div>`;
+
+      const linkBtn = document.getElementById("previewOpenLink");
+      if (item.link && item.link.startsWith("http")) {
+        linkBtn.href = item.link;
+        linkBtn.style.display = "inline-block";
+      } else {
+        linkBtn.style.display = "none";
+      }
+      document.getElementById("catalogPreviewBackdrop").classList.remove("hidden");
+    }
+
+    document.getElementById("closeCatalogPreviewX").addEventListener("click", () => {
+      document.getElementById("catalogPreviewBackdrop").classList.add("hidden");
+    });
+    document.getElementById("closeCatalogPreviewBtn").addEventListener("click", () => {
+      document.getElementById("catalogPreviewBackdrop").classList.add("hidden");
+    });
+
+    function renderCatalogAndAcademia() {
+      const grid = document.getElementById("registeredUserCatalogGrid");
+      const catalogItems = db.userCatalog.filter((x) => !x.section || x.section === "catalogo");
+      grid.innerHTML = catalogItems.length
+        ? catalogItems
+            .map((item) => `
+              <article class="card">
+                <div>
+                  ${
+                    item.previewImg
+                      ? `<img src="${item.previewImg}" alt="${item.title}" class="catalog-cover" style="padding:0;" />`
+                      : `<div class="catalog-cover">${item.title}</div>`
+                  }
+                  <span class="pill pill-em" style="margin-top: 10px;">Producto Digital</span>
+                  <h3 style="margin-top: 8px; font-size: 1.08rem;">${item.title}</h3>
+                  <p class="muted" style="margin-top: 6px;">${item.desc}</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-gold" type="button" data-preview-id="${item.id}" style="flex:1;">Vista previa</button>
+                  ${
+                    item.link && item.link.startsWith("http")
+                      ? `<a href="${item.link}" target="_blank" rel="noopener" style="flex:1; text-decoration:none;"><button class="btn-emerald" type="button" style="width:100%;">Abrir</button></a>`
+                      : ""
+                  }
+                </div>
+              </article>
+            `)
+            .join("")
+        : `<p class="muted">No hay productos agregados en el catálogo aún.</p>`;
+
+      grid.querySelectorAll("[data-preview-id]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = db.userCatalog.find((c) => c.id === btn.dataset.previewId);
+          if (found) openCatalogPreview(found);
+        });
+      });
+
+      renderAcademiaSection();
+    }
+
+    function renderAcademiaSection() {
+      const currentTab = db.academiaTab || "ofertas";
+      document.querySelectorAll(".admin-tab-btn[data-acad]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.acad === currentTab);
+      });
+
+      const items = db.userCatalog.filter((x) => x.section === currentTab);
+      const box = document.getElementById("academiaContentBox");
+      box.innerHTML = items.length
+        ? items
+            .map((item) => `
+              <article class="card">
+                <div>
+                  ${
+                    item.previewImg
+                      ? `<img src="${item.previewImg}" alt="${item.title}" class="catalog-cover" style="padding:0;" />`
+                      : `<div class="catalog-cover">${item.title}</div>`
+                  }
+                  <span class="pill pill-pur" style="margin-top: 10px;">${currentTab.toUpperCase()}</span>
+                  <h3 style="margin-top: 8px; font-size: 1.12rem;">${item.title}</h3>
+                  <p class="muted" style="margin-top: 6px;">${item.desc}</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button class="btn-gold" type="button" data-acad-prev="${item.id}">Vista previa</button>
+                  ${
+                    item.link && item.link.startsWith("http")
+                      ? `<a href="${item.link}" target="_blank" rel="noopener" style="text-decoration:none;"><button class="btn-emerald" type="button">Abrir material</button></a>`
+                      : ""
+                  }
+                </div>
+              </article>
+            `)
+            .join("")
+        : `<p class="muted">Aún no se han cargado materiales en esta sección desde administración.</p>`;
+
+      box.querySelectorAll("[data-acad-prev]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const found = db.userCatalog.find((c) => c.id === btn.dataset.acadPrev);
+          if (found) openCatalogPreview(found);
+        });
+      });
+    }
+
+    document.querySelectorAll(".admin-tab-btn[data-acad]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        db.academiaTab = btn.dataset.acad;
+        renderAcademiaSection();
+      });
+    });
+
+    // Temporizador Pomodoro ligero
+    let pomoSeconds = 25 * 60;
+    let pomoInterval = null;
+
+    function updatePomodoroDisplay() {
+      const m = String(Math.floor(pomoSeconds / 60)).padStart(2, "0");
+      const s = String(pomoSeconds % 60).padStart(2, "0");
+      document.getElementById("pomodoroDisplay").textContent = `${m}:${s}`;
+    }
+
+    document.getElementById("startPomodoroBtn").addEventListener("click", () => {
+      if (pomoInterval) return;
+      pomoInterval = setInterval(() => {
+        if (pomoSeconds > 0) {
+          pomoSeconds -= 1;
+          updatePomodoroDisplay();
+        } else {
+          clearInterval(pomoInterval);
+          pomoInterval = null;
+          notify("¡Bloque de 25 minutos completado!");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("resetPomodoroBtn").addEventListener("click", () => {
+      clearInterval(pomoInterval);
+      pomoInterval = null;
+      pomoSeconds = 25 * 60;
+      updatePomodoroDisplay();
+    });
+
+    // ADMINISTRACIÓN: Guardar datos de empresa
+    document.getElementById("saveCompanyInfoBtn").addEventListener("click", () => {
+      db.companyInfo = {
+        name: document.getElementById("compNameInput").value.trim() || "Esmeralda Afiliados",
+        email: document.getElementById("compEmailInput").value.trim() || "esmeraldaafiliados@gmail.com",
+        bank: document.getElementById("compBankInput").value.trim(),
+        digitalWallet: document.getElementById("compDigitalWalletInput").value.trim(),
+        whatsapp: document.getElementById("compWhatsappInput").value.trim(),
+        note: document.getElementById("compNoteInput").value.trim()
+      };
+      saveState(true);
+      renderAllUI();
+      notify("Datos de la empresa actualizados");
+    });
+
+    // ADMINISTRACIÓN: Códigos de acceso (Agregar, Editar, Pausar, Eliminar)
+    document.getElementById("autoGenCodeBtn").addEventListener("click", () => {
+      document.getElementById("newAccessCodeInput").value = createAccessCode();
+    });
+
+    document.getElementById("cancelEditCodeBtn").addEventListener("click", () => {
+      document.getElementById("editingCodeId").value = "";
+      document.getElementById("newAccessCodeInput").value = "";
+      document.getElementById("newAccessLimitInput").value = "1";
+      document.getElementById("cancelEditCodeBtn").style.display = "none";
+    });
+
+    document.getElementById("saveAccessCodeBtn").addEventListener("click", () => {
+      const editId = document.getElementById("editingCodeId").value;
+      const code = (document.getElementById("newAccessCodeInput").value.trim() || createAccessCode()).toUpperCase();
+      const plan = document.getElementById("newAccessPlanSelect").value;
+      const maxUses = Math.max(0, Number(document.getElementById("newAccessLimitInput").value || 0));
+
+      if (editId) {
+        const target = db.accessCodes.find((x) => x.id === editId);
+        if (target) {
+          target.code = code;
+          target.plan = plan;
+          target.maxUses = maxUses;
+        }
+        document.getElementById("editingCodeId").value = "";
+        document.getElementById("cancelEditCodeBtn").style.display = "none";
+        notify(`Código ${code} actualizado`);
+      } else {
+        db.accessCodes.unshift({
+          id: "code_" + Date.now(),
+          code,
+          plan,
+          uses: 0,
+          maxUses,
+          active: true
+        });
+        notify(`Código ${code} agregado`);
+      }
+
+      document.getElementById("newAccessCodeInput").value = "";
+      saveState(true);
+      renderAllUI();
+    });
+
+    // ADMINISTRACIÓN: Conexiones y Respaldo
+    document.getElementById("saveConnectionsBtn").addEventListener("click", async () => {
+      db.connections = {
+        github: document.getElementById("connGithubUrl").value.trim(),
+        firebase: document.getElementById("connFirebaseKey").value.trim(),
+        cloudinary: document.getElementById("connCloudinaryPreset").value.trim(),
+        emailTemplate: document.getElementById("connEmailTemplate").value.trim()
+      };
+      saveState(true);
+      await pullFromCloud(false);
+      renderConnectionsSummary();
+      notify("Conexiones guardadas");
+    });
+
+    document.getElementById("pullCloudNowBtn").addEventListener("click", () => pullFromCloud(true));
+
+    document.getElementById("exportBackupBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `respaldo-esmeralda-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      notify("Respaldo descargado");
+    });
+
+    document.getElementById("importBackupInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          applySharedPayload(parsed);
+          saveState(true);
+          renderAllUI();
+          notify("Respaldo restaurado correctamente");
+        } catch {
+          notify("Archivo de respaldo no válido");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function renderConnectionsSummary() {
+      document.getElementById("connGithubUrl").value = db.connections.github || "";
+      document.getElementById("connFirebaseKey").value = db.connections.firebase || "";
+      document.getElementById("connCloudinaryPreset").value = db.connections.cloudinary || "";
+      document.getElementById("connEmailTemplate").value = db.connections.emailTemplate || "";
+
+      const syncActive = Boolean(getFirebaseDbEndpoint());
+      const configured = [
+        db.connections.github && "GitHub",
+        db.connections.firebase && "Firebase",
+        db.connections.cloudinary && "Cloudinary",
+        db.connections.emailTemplate && "Plantilla/Correo"
+      ].filter(Boolean);
+
+      document.getElementById("connectionsStatusBadge").innerHTML = configured.length
+        ? `<span class="pill ${syncActive ? "pill-em" : "pill-gold"}">${syncActive ? "Sincronización activa en nube · " : "Guardado · "}${configured.join(" · ")}</span>`
+        : `<span class="muted">Sin conexiones guardadas aún.</span>`;
+    }
+
+    // ADMINISTRACIÓN: Agregar afiliado directo
+    document.getElementById("adminAddSubmissionBtn").addEventListener("click", () => {
+      const email = document.getElementById("adminAddSubEmail").value.trim().toLowerCase();
+      const fullName = document.getElementById("adminAddSubName").value.trim() || email.split("@")[0];
+      const advisorCode = (document.getElementById("adminAddSubAdvisor").value.trim() || "DIRECTO").toUpperCase();
+      const planType = document.getElementById("adminAddSubPlan").value;
+      const status = document.getElementById("adminAddSubStatus").value;
+
+      if (!email) return notify("Ingresa el correo del afiliado");
+
+      const isApproved = status === "aprobado";
+      const token = isApproved ? createAccessCode() : "";
+      const aff = isApproved ? createAffiliateId() : "";
+
+      if (!db.advisors.some((a) => a.code === advisorCode)) {
+        db.advisors.push({ code: advisorCode, name: advisorCode, extraSales: 0, customCompanyUsd: 0 });
+      }
+
+      db.submissions.unshift({
+        id: "sub_" + Date.now(),
+        fullName,
+        email,
+        idDoc: "",
+        phone: "",
+        country: "",
+        planType,
+        advisorCode,
+        receiptRef: "Registro directo admin",
+        receiptPhoto: "",
+        status,
+        secretToken: token,
+        username: "",
+        password: "",
+        affCode: aff,
+        emailVerified: true
+      });
+
+      if (isApproved) {
+        ensureMemberLedger(email, planType);
+        db.accessCodes.unshift({
+          id: "code_" + Date.now(),
+          code: token,
+          plan: planType === "premium" ? `Premium $20 · ${email}` : `Estándar $10 · ${email}`,
+          uses: 0,
+          maxUses: 1,
+          active: true
+        });
+      }
+
+      document.getElementById("adminAddSubEmail").value = "";
+      document.getElementById("adminAddSubName").value = "";
+      document.getElementById("adminAddSubAdvisor").value = "";
+      saveState(true);
+      renderAllUI();
+      notify("Afiliado agregado");
+    });
+
+    // ADMINISTRACIÓN: Contabilidad (Agregar, Editar, Eliminar)
+    document.getElementById("cancelEditAccBtn").addEventListener("click", () => {
+      document.getElementById("editingAdvisorCode").value = "";
+      document.getElementById("accCodeInput").value = "";
+      document.getElementById("accNameInput").value = "";
+      document.getElementById("accCountInput").value = "0";
+      document.getElementById("accCustomCompanyUsd").value = "0";
+      document.getElementById("cancelEditAccBtn").style.display = "none";
+    });
+
+    document.getElementById("addAccountingRowBtn").addEventListener("click", () => {
+      const editingCode = document.getElementById("editingAdvisorCode").value;
+      const code = (document.getElementById("accCodeInput").value.trim() || createAffiliateId()).toUpperCase();
+      const name = document.getElementById("accNameInput").value.trim() || "Registro directo";
+      const count = Math.max(0, Number(document.getElementById("accCountInput").value || 0));
+      const customCompanyUsd = Math.max(0, Number(document.getElementById("accCustomCompanyUsd").value || 0));
+
+      if (editingCode) {
+        const target = db.advisors.find((a) => a.code === editingCode);
+        if (target) {
+          target.code = code;
+          target.name = name;
+          target.extraSales = count;
+          target.customCompanyUsd = customCompanyUsd;
+        }
+        document.getElementById("editingAdvisorCode").value = "";
+        document.getElementById("cancelEditAccBtn").style.display = "none";
+        notify("Registro contable editado");
+      } else {
+        const existing = db.advisors.find((a) => a.code === code);
+        if (existing) {
+          existing.name = name;
+          existing.extraSales = count;
+          existing.customCompanyUsd = customCompanyUsd;
+        } else {
+          db.advisors.unshift({ code, name, extraSales: count, customCompanyUsd });
+        }
+        notify("Contabilidad actualizada");
+      }
+
+      document.getElementById("accCodeInput").value = "";
+      document.getElementById("accNameInput").value = "";
+      document.getElementById("accCountInput").value = "0";
+      document.getElementById("accCustomCompanyUsd").value = "0";
+      saveState(true);
+      renderAllUI();
+    });
+
+    // ADMINISTRACIÓN: Notificaciones
+    document.getElementById("sendNotificationBtn").addEventListener("click", () => {
+      const target = document.getElementById("notifTargetSelect").value;
+      const type = document.getElementById("notifTypeSelect").value;
+      const message = document.getElementById("notifMessageInput").value.trim();
+
+      if (!message) return notify("Escribe el mensaje de la notificación");
+
+      db.notifications.unshift({
+        id: "notif_" + Date.now(),
+        target,
+        type,
+        message,
+        time: new Date().toLocaleString([], { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        readBy: []
+      });
+
+      document.getElementById("notifMessageInput").value = "";
+      saveState(true);
+      renderAllUI();
+      notify("Notificación enviada");
+    });
+
+    // ADMINISTRACIÓN: Catálogo y Academia
+    document.getElementById("addCatalogItemBtn").addEventListener("click", () => {
+      const section = document.getElementById("catItemSection").value;
+      const title = document.getElementById("catItemTitle").value.trim();
+      const link = document.getElementById("catItemLink").value.trim() || "#";
+      const desc = document.getElementById("catItemDesc").value.trim() || "Material digital para afiliados.";
+      const fileInput = document.getElementById("catItemPreviewFile");
+      const file = fileInput.files && fileInput.files[0];
+
+      if (!title) return notify("Escribe el título del producto o clase");
+
+      const saveItem = (previewImg) => {
+        db.userCatalog.unshift({
+          id: "cat_" + Date.now(),
+          section,
+          title,
+          desc,
+          link,
+          previewImg
+        });
+
+        document.getElementById("catItemTitle").value = "";
+        document.getElementById("catItemLink").value = "";
+        document.getElementById("catItemDesc").value = "";
+        fileInput.value = "";
+        saveState(true);
+        renderAllUI();
+        notify("Publicado en catálogo / academia");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveItem(typeof reader.result === "string" ? reader.result : "");
+        reader.readAsDataURL(file);
+      } else {
+        saveItem("");
+      }
+    });
+
+    function renderAdminViews() {
+      setAdminTab(db.adminTab || "tab-empresa");
+      renderConnectionsSummary();
+
+      // Datos Empresa inputs
+      document.getElementById("compNameInput").value = db.companyInfo.name || "";
+      document.getElementById("compEmailInput").value = db.companyInfo.email || "";
+      document.getElementById("compBankInput").value = db.companyInfo.bank || "";
+      document.getElementById("compDigitalWalletInput").value = db.companyInfo.digitalWallet || "";
+      document.getElementById("compWhatsappInput").value = db.companyInfo.whatsapp || "";
+      document.getElementById("compNoteInput").value = db.companyInfo.note || "";
+
+      // Códigos de acceso
+      const codesBody = document.getElementById("accessCodesTableBody");
+      codesBody.innerHTML = db.accessCodes.length
+        ? db.accessCodes
+            .map((c) => `
+              <tr>
+                <td><code>${c.code}</code></td>
+                <td>${c.plan}</td>
+                <td>${c.uses} / ${c.maxUses === 0 ? "∞" : c.maxUses}</td>
+                <td><span class="pill ${c.active ? "pill-em" : "pill-gold"}">${c.active ? "Activo" : "Pausado"}</span></td>
+                <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="btn-gold" style="padding: 5px 9px; font-size: 0.76rem;" data-edit-code="${c.id}">Editar</button>
+                  <button class="btn-dark" style="padding: 5px 9px; font-size: 0.76rem;" data-toggle-code="${c.id}">${c.active ? "Pausar" : "Activar"}</button>
+                  <button class="btn-danger" style="padding: 5px 9px; font-size: 0.76rem;" data-del-code="${c.id}">Eliminar</button>
+                </td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="5" class="muted">No hay códigos registrados aún.</td></tr>`;
+
+      codesBody.querySelectorAll("button[data-edit-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = db.accessCodes.find((x) => x.id === btn.dataset.editCode);
+          if (entry) {
+            document.getElementById("editingCodeId").value = entry.id;
+            document.getElementById("newAccessCodeInput").value = entry.code;
+            document.getElementById("newAccessLimitInput").value = entry.maxUses;
+            document.getElementById("cancelEditCodeBtn").style.display = "inline-block";
+          }
+        });
+      });
+
+      codesBody.querySelectorAll("button[data-toggle-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const entry = db.accessCodes.find((x) => x.id === btn.dataset.toggleCode);
+          if (entry) {
+            entry.active = !entry.active;
+            saveState(true);
+            renderAllUI();
+            notify("Estado actualizado");
+          }
+        });
+      });
+
+      codesBody.querySelectorAll("button[data-del-code]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          db.accessCodes = db.accessCodes.filter((x) => x.id !== btn.dataset.delCode);
+          saveState(true);
+          renderAllUI();
+          notify("Código eliminado");
+        });
+      });
+
+      // Contabilidad
+      const accBody = document.getElementById("accountingTableBody");
+      accBody.innerHTML = db.advisors.length
+        ? db.advisors
+            .map((adv) => {
+              const approvedFromAdv = db.submissions.filter(
+                (s) => s.status === "aprobado" && s.advisorCode === adv.code
+              );
+              const totalAffiliates = (adv.extraSales || 0) + approvedFromAdv.length;
+              const generatedFromSubs = approvedFromAdv.reduce((sum, s) => sum + (s.planType === "premium" ? 20 : 10), 0);
+              const companyFromSubs = approvedFromAdv.reduce((sum, s) => sum + (s.planType === "premium" ? 4 : 3), 0);
+              const totalDollars = (adv.extraSales || 0) * 10 + generatedFromSubs;
+              const companyShare = (adv.extraSales || 0) * 3 + companyFromSubs + (adv.customCompanyUsd || 0);
+
+              return `
+                <tr>
+                  <td><strong>${adv.code}</strong> · <span class="muted">${adv.name}</span></td>
+                  <td><strong>${totalAffiliates}</strong></td>
+                  <td>$${totalDollars.toFixed(2)}</td>
+                  <td><strong style="color: var(--emerald-bright);">$${companyShare.toFixed(2)}</strong></td>
+                  <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                    <button class="btn-gold" style="padding: 5px 9px; font-size: 0.76rem;" data-edit-acc="${adv.code}">Editar</button>
+                    <button class="btn-danger" style="padding: 5px 9px; font-size: 0.76rem;" data-del-acc="${adv.code}">Eliminar</button>
+                  </td>
+                </tr>
+              `;
+            })
+            .join("")
+        : `<tr><td colspan="5" class="muted">Sin registros en contabilidad. Agrega uno arriba.</td></tr>`;
+
+      accBody.querySelectorAll("button[data-edit-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const adv = db.advisors.find((a) => a.code === btn.dataset.editAcc);
+          if (adv) {
+            document.getElementById("editingAdvisorCode").value = adv.code;
+            document.getElementById("accCodeInput").value = adv.code;
+            document.getElementById("accNameInput").value = adv.name;
+            document.getElementById("accCountInput").value = adv.extraSales || 0;
+            document.getElementById("accCustomCompanyUsd").value = adv.customCompanyUsd || 0;
+            document.getElementById("cancelEditAccBtn").style.display = "inline-block";
+          }
+        });
+      });
+
+      accBody.querySelectorAll("button[data-del-acc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          db.advisors = db.advisors.filter((a) => a.code !== btn.dataset.delAcc);
+          saveState(true);
+          renderAllUI();
+          notify("Registro eliminado de contabilidad");
+        });
+      });
+
+      // Comprobantes, Afiliados y Botón "Entrar al Panel"
+      const appBody = document.getElementById("adminApprovalsBody");
+      appBody.innerHTML = db.submissions.length
+        ? db.submissions
+            .map((sub) => `
+              <tr>
+                <td><strong>${sub.fullName || sub.email}</strong><br><span class="muted" style="font-size:0.78rem;">${sub.email}</span></td>
+                <td><span class="pill ${sub.planType === "premium" ? "pill-pur" : "pill-em"}">${sub.planType === "premium" ? "Premium 80/20" : "Estándar 70/30"}</span></td>
+                <td><strong>${sub.advisorCode}</strong></td>
+                <td>
+                  ${
+                    sub.receiptPhoto
+                      ? `<a href="${sub.receiptPhoto}" target="_blank" rel="noopener"><img src="${sub.receiptPhoto}" alt="Comprobante de ${sub.email}" class="receipt-thumb" /></a>`
+                      : `<span class="muted">${sub.receiptRef}</span>`
+                  }
+                </td>
+                <td><span class="pill ${sub.status === "aprobado" ? "pill-em" : "pill-gold"}">${sub.status}</span></td>
+                <td><code>${sub.secretToken || "Pendiente"}</code></td>
+                <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  ${
+                    sub.status !== "aprobado"
+                      ? `<button class="btn-emerald" style="padding: 6px 10px; font-size: 0.78rem;" data-approve="${sub.id}">Aprobar</button>`
+                      : `<button class="btn-purple" style="padding: 6px 10px; font-size: 0.78rem;" data-impersonate="${sub.email}">Entrar a su Panel</button>`
+                  }
+                  <button class="btn-danger" style="padding: 6px 10px; font-size: 0.78rem;" data-del-sub="${sub.id}">Eliminar</button>
+                </td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="7" class="muted">No hay afiliados ni comprobantes aún.</td></tr>`;
+
+      appBody.querySelectorAll("button[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = db.submissions.find((x) => x.id === btn.dataset.approve);
+          if (target) {
+            target.status = "aprobado";
+            target.secretToken = createAccessCode();
+            target.affCode = target.affCode || createAffiliateId();
+            ensureMemberLedger(target.email, target.planType || "estandar");
+            db.accessCodes.unshift({
+              id: "code_" + Date.now(),
+              code: target.secretToken,
+              plan: target.planType === "premium" ? `Premium $20 · ${target.email}` : `Estándar $10 · ${target.email}`,
+              uses: 0,
+              maxUses: 1,
+              active: true
+            });
+            saveState(true);
+            renderAllUI();
+            notify(`Aprobado. Código generado: ${target.secretToken}`);
+          }
+        });
+      });
+
+      appBody.querySelectorAll("button[data-impersonate]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetEmail = btn.dataset.impersonate;
+          db.activeMemberEmail = targetEmail;
+          ensureMemberLedger(targetEmail);
+          saveState(false);
+          renderAllUI();
+          goView("view-panel-usuario");
+          notify(`Ingresaste al panel de ${targetEmail}`);
+        });
+      });
+
+      appBody.querySelectorAll("button[data-del-sub]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = db.submissions.find((x) => x.id === btn.dataset.delSub);
+          if (target) {
+            delete db.memberLedgers[target.email.toLowerCase()];
+          }
+          db.submissions = db.submissions.filter((x) => x.id !== btn.dataset.delSub);
+          saveState(true);
+          renderAllUI();
+          notify("Afiliado eliminado");
+        });
+      });
+
+      // Control de pagos y bloqueos (Bloquear, Desbloquear, Eliminar)
+      const payCtrlBody = document.getElementById("adminPaymentsControlBody");
+      const ledgerEntries = Object.entries(db.memberLedgers || {});
+      payCtrlBody.innerHTML = ledgerEntries.length
+        ? ledgerEntries
+            .map(([emailKey, lg]) => `
+              <tr>
+                <td><strong>${emailKey}</strong></td>
+                <td>${lg.planType === "premium" ? "Premium (20%)" : "Estándar (30%)"}</td>
+                <td>$${Number(lg.unpaidCompanyAmount || 0).toFixed(2)}</td>
+                <td>${lg.unpaidCount || 0} / ${MAX_UNPAID_CYCLES}</td>
+                <td><span class="pill ${lg.blocked ? "pill-danger" : "pill-em"}">${lg.blocked ? "Bloqueada" : "Activa"}</span></td>
+                <td style="display: flex; gap: 6px; flex-wrap: wrap;">
+                  <button class="btn-emerald" style="padding: 5px 9px; font-size: 0.76rem;" data-clear-pay="${emailKey}">Saldar</button>
+                  <button class="btn-gold" style="padding: 5px 9px; font-size: 0.76rem;" data-toggle-lock="${emailKey}">${lg.blocked ? "Desbloquear" : "Bloquear"}</button>
+                  <button class="btn-purple" style="padding: 5px 9px; font-size: 0.76rem;" data-enter-member="${emailKey}">Entrar</button>
+                  <button class="btn-danger" style="padding: 5px 9px; font-size: 0.76rem;" data-del-ledger="${emailKey}">Eliminar</button>
+                </td>
+              </tr>
+            `)
+            .join("")
+        : `<tr><td colspan="6" class="muted">Sin registros financieros de afiliados aún.</td></tr>`;
+
+      payCtrlBody.querySelectorAll("button[data-clear-pay]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lg = ensureMemberLedger(btn.dataset.clearPay);
+          if (lg) {
+            lg.unpaidCount = 0;
+            lg.unpaidCompanyAmount = 0;
+            lg.blocked = false;
+            saveState(true);
+            renderAllUI();
+            notify("Pendientes saldados y cuenta activa");
+          }
+        });
+      });
+
+      payCtrlBody.querySelectorAll("button[data-toggle-lock]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lg = ensureMemberLedger(btn.dataset.toggleLock);
+          if (lg) {
+            lg.blocked = !lg.blocked;
+            saveState(true);
+            renderAllUI();
+            notify(lg.blocked ? "Cuenta bloqueada" : "Cuenta desbloqueada");
+          }
+        });
+      });
+
+      payCtrlBody.querySelectorAll("button[data-enter-member]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          db.activeMemberEmail = btn.dataset.enterMember;
+          saveState(false);
+          renderAllUI();
+          goView("view-panel-usuario");
+          notify(`Ingresaste al panel de ${btn.dataset.enterMember}`);
+        });
+      });
+
+      payCtrlBody.querySelectorAll("button[data-del-ledger]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.delLedger;
+          delete db.memberLedgers[key];
+          db.submissions = db.submissions.filter((s) => s.email.toLowerCase() !== key);
+          saveState(true);
+          renderAllUI();
+          notify("Afiliado y registro eliminados");
+        });
+      });
+
+      // Selector de destinatarios en Notificaciones
+      const targetSel = document.getElementById("notifTargetSelect");
+      const approvedEmails = db.submissions.filter((s) => s.status === "aprobado").map((s) => s.email);
+      targetSel.innerHTML = `<option value="ALL">Todos los afiliados</option>` +
+        approvedEmails.map((em) => `<option value="${em}">${em}</option>`).join("");
+
+      const sentNotifsEl = document.getElementById("adminSentNotifsList");
+      sentNotifsEl.innerHTML = db.notifications.length
+        ? db.notifications
+            .map((n) => `
+              <div class="msg-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <span class="pill pill-gold">${n.type}</span> · <strong>${n.target}</strong> <span class="muted" style="font-size:0.75rem;">(${n.time})</span>
+                  <p style="margin-top:4px; font-size:0.86rem;">${n.message}</p>
+                </div>
+                <button class="btn-danger" style="padding:5px 9px; font-size:0.75rem;" data-del-notif="${n.id}">Eliminar</button>
+              </div>
+            `)
+            .join("")
+        : `<p class="muted">Sin notificaciones enviadas aún.</p>`;
+
+      sentNotifsEl.querySelectorAll("button[data-del-notif]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          db.notifications = db.notifications.filter((x) => x.id !== btn.dataset.delNotif);
+          saveState(true);
+          renderAllUI();
+          notify("Notificación eliminada");
+        });
+      });
+
+      // Catálogo en Admin
+      const admCatEl = document.getElementById("adminCatalogList");
+      admCatEl.innerHTML = db.userCatalog.length
+        ? db.userCatalog
+            .map((c) => `
+              <div class="card" style="padding: 14px;">
+                <div>
+                  ${c.previewImg ? `<img src="${c.previewImg}" alt="${c.title}" class="catalog-cover" style="height:110px; padding:0;" />` : ""}
+                  <span class="pill pill-pur" style="margin-top:8px;">${c.section || "catalogo"}</span>
+                  <h4 style="margin-top: 6px;">${c.title}</h4>
+                  <p class="muted" style="margin-top: 4px;">${c.desc}</p>
+                </div>
+                <button class="btn-danger" style="padding: 6px 10px; font-size: 0.78rem;" data-del-cat="${c.id}">Eliminar</button>
+              </div>
+            `)
+            .join("")
+        : `<p class="muted">No hay productos agregados en el catálogo aún.</p>`;
+
+      admCatEl.querySelectorAll("button[data-del-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          db.userCatalog = db.userCatalog.filter((x) => x.id !== btn.dataset.delCat);
+          saveState(true);
+          renderAllUI();
+          notify("Producto eliminado");
+        });
+      });
+    }
+
+    function renderAllUI() {
+      renderCompanyBanners();
+      renderSlideShow();
+      renderWall();
+      renderMemberDashboard();
+      renderNotificationsUI();
+      renderCatalogAndAcademia();
+      renderAdminViews();
+    }
+
+    renderAllUI();
+    saveState(false);
+    openWelcome();
+
+    pullFromCloud(false);
+    setInterval(() => {
+      if (db.activeMemberEmail) {
+        touchActivity(db.activeMemberEmail);
+      }
+      pullFromCloud(false);
+    }, 12000);
   </script>
 </body>
 </html>
